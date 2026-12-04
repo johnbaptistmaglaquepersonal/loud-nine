@@ -73,7 +73,7 @@ const ABOUT = {
   title: "Hi, we're Group 2",
   text: [
     "Hi! We're Group 2 from IDS 121.15i, Section L. There are nine of us, and our music tastes are all over the place. Put our playlists side by side and they barely overlap, which is honestly what made this project fun.",
-    "For our final project, each of us picked an album and wrote a review of it (one of them is even a live album). We put all of them together here, so expect a bit of everything. Click a name below to read that person's review.",
+    "For our final project, each of us wrote a review. Most of us picked an album (one of them is even a live album), and one of us reviewed a live concert tour. We put all of them together here, so expect a bit of everything. Click a name below to read that person's review.",
     "About the design: we wanted the site to feel like the year-end music recaps everyone posts, so we went with a deep plum background and warm sunset colors: orange, coral pink and golden yellow. The bright colors and the album covers on every card are there to make it easy to scroll through and pick what to read. The whole group had a say in how it looks, from the colors down to the words on this page."
   ],
   writersTitle: "The writers",
@@ -374,6 +374,77 @@ The album closes with “Sweetest Goodbye,” which combines the album's softer 
 All in all, Songs About Jane and Maroon 5’s debut album succeeded in establishing their musical identity. It feels both accessible to listen to and so relatable, expressive, and unique. Its pop-rock aspects mixed with funk, and especially Adam Levine’s vocals, give Songs About Jane a distinct charm. Maroon 5 excels in creating atmospheres that emotionally attach to the listeners, be it the more perplexing and uncomfortable emotions or the melancholic yearning for exciting love. Through its musical versatility and recognizable sound, Maroon 5 creates a debut album that will remain iconic as one of the most well-known debut albums of all time.`
   },
   {
+    type: "album",
+    writer: "Keziah Marie Circulado",
+    artist: "The Beatles",
+    title: "Abbey Road",
+    headline: "Something Whole at the End: The Beatles' Abbey Road",
+    genre: "Rock",
+    date: "2026-12-04",
+    spotify: "https://open.spotify.com/album/0ETFjACtuP2ADo6LFhL6HN",
+    youtube: "https://www.youtube.com/playlist?list=OLAK5uy_m2pWyg-txDMGdNNiHtjorZVRbrVg_Ihxo",
+    image: "https://i.scdn.co/image/ab67616d0000b273dc30583ba717007b00cceb25",
+    credit: "Abbey Road album cover. Image via Spotify.",
+    sources: [],
+    summary: "How a band close to breaking up made one of its most complete-sounding albums, from “Come Together” to the long medley on side two.",
+    review: `There is something almost ironic about Abbey Road: an album made by a band nearing its end that sounds, at its best, remarkably whole. Released in September 1969, it was the last album The Beatles recorded together. By this point, their personal and creative differences had become increasingly difficult to ignore. Yet the album does not sound like a group simply going through the motions. Its greatest achievement is how it brings together contrasting musical styles, individual songwriting voices, and unfinished ideas into a listening experience that feels deliberate and complete. Rather than hiding the tensions surrounding the band, Abbey Road makes them part of what gives the music its meaning.
+
+The opening track, “Come Together,” immediately establishes this distinctive character. John Lennon’s vocal is relaxed, almost conversational, while Paul McCartney’s bass line and Ringo Starr’s drums create a groove that feels both steady and slightly unpredictable. The syncopated rhythm gives the song its forward movement without making it sound hurried. Even the unusual lyrics seem to follow the music’s logic more than a conventional narrative. The effect is intriguing: the listener is drawn into the song through its sound before being asked to make sense of its words. The bass and drums are not simply providing accompaniment; their interaction establishes the character of the entire performance. It is a confident opening, but not an overwhelming one. The Beatles establish their musical identity through restraint.
+
+“Something” offers a different kind of confidence. George Harrison’s melody is immediately memorable, but its emotional effect comes from the way the arrangement allows the melody to breathe. His vocal delivery is restrained and vulnerable, while the guitar solo extends the melody rather than interrupting it. The guitar almost becomes another voice, expressing what the lyrics leave unsaid. Meanwhile, the strings provide a warm, sustained background without overpowering the vocal. The arrangement creates a balance between intimacy and grandeur, allowing the song to become emotionally expansive without losing its personal quality.
+
+Harrison’s contribution also makes the album’s creative dynamics worth considering. The Beatles are often remembered through the Lennon-McCartney songwriting partnership, but “Something” demonstrates how Harrison’s writing had developed into an equally compelling artistic voice. Its presence on the album is not merely a welcome change in songwriter; it expands the emotional and musical range of the record. The song’s success comes partly from the fact that Harrison does not have to imitate the styles of his bandmates to belong within the album.
+
+The contrast between “Something” and “Maxwell’s Silver Hammer” is particularly revealing. Where Harrison’s song is intimate, McCartney’s is theatrical and unsettling. Its jaunty, music-hall arrangement and cheerful melody accompany lyrics about a murderer, creating a disturbing contrast between musical mood and subject matter. McCartney’s almost innocent vocal delivery makes the violence sound strangely ordinary. The piano, bright percussion, and anvil-like strikes reinforce the song’s playful character, while the lyrics continually undermine it. The song can feel excessive in its repetition and theatricality, but that excess is also what makes it memorable. Its cheerful sound does not soften the disturbing subject; it makes the contrast harder to ignore.
+
+This movement between musical identities continues throughout the album. “Oh! Darling” draws on the expressive traditions of rock and roll and blues, with McCartney delivering a raw, strained vocal that contrasts with the more controlled performances elsewhere. His vocal dynamics are especially prominent: the gradual increase in intensity gives the impression of someone reaching the limits of their emotional composure. The piano accompaniment and backing harmonies reinforce its nostalgic sound, but the vocal keeps the song from becoming a simple imitation of an earlier musical era. Meanwhile, “Here Comes the Sun” offers a brighter, more delicate sound through Harrison’s acoustic guitar and gently shifting rhythmic patterns. Its alternating time signatures give the song a subtle sense of movement, reflecting the feeling of emerging from a difficult period into something more hopeful. The contrast between the two songs shows how the album can move between different musical traditions without losing its identity.
+
+The second side is where this variety becomes something more ambitious. Its long medley is often discussed as the album’s defining achievement, and for good reason. The individual songs do not necessarily share a single subject or narrative. Lennon himself described them as unfinished songs that had been put together without a connecting thread. Yet the medley makes their differences feel purposeful. Its coherence comes not from every song saying the same thing, but from how the arrangement guides the listener from one musical idea to the next.
+
+“You Never Give Me Your Money” establishes this principle through its changing musical sections. It begins with a melancholic piano passage before moving into a brighter, more rhythmically energetic section. The shift in mood is not simply a change of tempo or instrumentation; it changes how the listener experiences the song. The opening feels reflective and uncertain, while the later section suggests a temporary escape from that uncertainty. The transition between these sections demonstrates how musical form can communicate an emotional progression even when the lyrics do not explicitly explain it. This movement also prepares the listener for the medley’s larger pattern of contrasts, where one musical idea gives way to another without losing the sense of a continuous work.
+
+The transition from “Sun King” to “Mean Mr. Mustard” is a particularly effective example. “Sun King” creates a dreamy atmosphere through reverberant guitar, layered vocal harmonies, and a relaxed rhythm. The overlapping vocal lines create a rich, almost choral texture, while the spacious production gives the music a floating quality. “Mean Mr. Mustard” abruptly introduces a more playful and character-driven musical style. The transition works because the medley does not force the songs to become identical; it allows their differences to create movement. The listener is carried from one atmosphere to another, and the experience of each song is shaped by what came before it.
+
+The medley’s emotional climax arrives with “Golden Slumbers,” “Carry That Weight,” and “The End.” “Golden Slumbers” begins with a restrained piano accompaniment before expanding into a fuller orchestral arrangement. McCartney’s increasingly powerful vocal delivery transforms the song from a quiet lullaby into something closer to a declaration. Its emotional intensity carries into “Carry That Weight,” where the collective vocals of the Beatles give the song a communal quality. The repeated refrain becomes almost physical through the weight of the instrumentation.
+
+Then, in “The End,” the Beatles return to a more direct rock-and-roll sound. The sequence of guitar solos allows each member to contribute to the climax, while the ensemble performance recalls the energy of their earlier work. The final lyric, “And in the end, the love you take is equal to the love you make,” provides a fitting conclusion because it expresses a sentiment the album has developed musically: individual contributions become meaningful through their relationship with others.
+
+Hans-Georg Gadamer’s concept of the Fusion of Horizons offers a useful way to understand why Abbey Road continues to resonate. For Gadamer, interpretation is not simply the recovery of what an artist originally intended. Meaning emerges through a dialogue between the work and the listener, whose own historical and personal perspective shapes how the work is understood. In Abbey Road, the listener encounters music created in a particular moment of The Beatles’ history, but also brings their own experiences of endings, change, and collaboration to the album.
+
+This does not mean that every song must be interpreted as a statement about the band’s breakup. Rather, the historical context deepens the musical experience without replacing it. The medley can be heard as an artistic response to the Beatles’ circumstances, but it can also speak to the broader experience of trying to make something meaningful out of uncertainty. The music allows these interpretations to coexist.
+
+Ultimately, Abbey Road is compelling because it does not resolve its contradictions by eliminating them. Its different musical styles, individual performances, and changing moods remain distinct, but they are brought into a larger artistic whole. The album’s achievement is not that The Beatles were perfectly united, but that they could still create something remarkable through their differences. It is a fitting final recorded statement from a band whose greatest strength was never simply being four musicians playing together, but what happened when their individual voices became part of something larger.`
+  },
+  {
+    type: "live",
+    writer: "Yana Duterte",
+    artist: "Olivia Rodrigo",
+    title: "Olivia Rodrigo: GUTS World Tour",
+    headline: "Spilling Her GUTS Live On Tour: Olivia Rodrigo’s Artistry Beyond Teenage Angst",
+    genre: "Pop",
+    date: "2026-12-04",
+    spotify: "https://open.spotify.com/playlist/7FQnF0H6oanI9MgXKg07nO",
+    youtube: "https://www.youtube.com/watch?v=FuRVynENwhk&t=415s",
+    image: "https://i.scdn.co/image/ab67616d0000b273e85259a1cae29a8d91f2093d",
+    credit: "GUTS album cover (2023). Image via Spotify.",
+    sources: [
+      "Petrusich, A. (2024, April 15). Olivia Rodrigo’s relatable superstardom on the guts tour. The New Yorker. https://www.newyorker.com/magazine/2024/04/22/guts-tour-olivia-rodrigo-music-review",
+      "Wood, M. (2024, February 24). Olivia Rodrigo “guts” world tour: 21 Is a thrill to believe in. Los Angeles Times. https://www.latimes.com/entertainment-arts/music/story/2024-02-24/olivia-rodrigo-guts-world-tour-opener-review"
+    ],
+    summary: "How Olivia Rodrigo’s GUTS World Tour moved between pop-punk and slow ballads, and how a crowd singing every word turned her personal songs into something shared.",
+    review: `With sold out shows spanning from more than 20 countries across America, Europe, Asia, Australia, and South America, Olivia Rodrigo brought her GUTS World Tour that lasted from February 2024 to July 2025, delivering a cathartic performance that went beyond the usual expectations of a pop concert. Known for her authentic songwriting and distinct blend of pop, alternative rock, and pop-punk influences, Rodrigo has established an artistic identity inspired by the intricacies of growing up. Through her emotionally charged vocals, dynamic instrumentation, and theatrical stage production and presence, The GUTS World Tour translated the versatile themes explored in her albums SOUR (2021) and GUTS (2023) into a shared experience, both universally and musically. The performance demonstrated how music can transform personal experiences into a collective cathartic expression of emotion.
+
+Rodrigo’s ability to move between contrasting musical styles without losing the integrity of her performance was one of the concert’s greatest strengths. Songs such as “bad idea right?” and “ballad of a homeschooled girl” showcased her energetic approach to pop-rock through electric guitars, lively percussion, and upbeat rhythms. On the other hand, ballads such as “drivers license,” “traitor,” and “making the bed” highlighted her ability to communicate melancholically through a slower pacing and more restrained vocal delivery. These shifts in dynamics made the concert less repetitive in style and more versatile. This was similarly recognized by Mikael Wood of the Los Angeles Times, who praised Rodrigo’s ability to explore both guitar-driven pop-punk and piano balladry while maintaining strong live vocals (Wood, 2024). Even so, the contrast between the dynamics of these musical styles occasionally made the transitions between upbeat and slow performances feel abrupt. However, the difference between the dynamics ultimately strengthened the concert by reflecting the emotions that are central to Rodrigo’s songwriting, the shift between insecurity and confidence, rage and sadness, and humor and heartbreak.
+
+Her live vocals were specifically effective in communicating these contrasting emotions. Rodrigo allowed the lyrics and natural qualities of her voice to convey the emotional weight of each song rather than just simply relying on elaborate vocal runs or curated production. This was particularly evident in her more intimate performances of “drivers license” and “teenage dream,” the slow music build-up intensified the song’s underlying message on the anxiety of growing older, expectations, and the fear of the uncertainties life has to offer. However, this intimacy was challenged by the liveliness of the audience. Amanda Petrusich of The New Yorker observed that the audience sometimes sang too loudly that it overpowered Rodrigo’s vocals (Petrusich, 2024). While this collective participation showed the audience’s connection to her music, it also raised questions about the balance between audience engagement and the artist’s live performance. Nevertheless, this interaction was part of what made the concert cathartic, wherein the audience was not merely listening to the music but actively engaging with the emotions expressed.
+
+In a particular way, there is a Fusion of Horizons that takes place between Rodrigo and her audience, as her personal experiences and emotions become universal with those of the listeners. One of the most meaningful aspects of the live concert was how it unravels the relationship between the artist’s personal experiences and the audience’s interpretation of the music. Rodrigo’s songs originate from her personal experiences of heartbreak, insecurity, frustration, and self-discovery, but their meanings are not confined to her own circumstances. When performed live, these songs encounter the experiences of thousands of listeners, allowing each person to see a fraction of themselves in the music. The audience’s collective singing of “drivers license” and “good 4 u,” for instance, showed how deeply personal narratives could be something that is shared universally. While this level of participation competed with the performer’s vocals, it also illustrated the connection her songwriting had established with its listeners.
+
+This connection further explains why Rodrigo’s music resonates beyond its category as teenage pop or heartbreak anthems. Although her lyrics frequently explore youthful relationships and the ups and downs that go with it, she addresses experiences that are not only exclusive to teenage experiences alone. Songs like “pretty isn’t pretty” confront the pressures of beauty standards and self-comparison, while “making the bed” explores the uncomfortable realization of one’s responsibility for placing oneself in overwhelming situations. Musically, Rodrigo’s combination of accessible pop melodies and rock influences reinforces this emotional honesty. The contrast between catchy, energetic arrangements and vulnerable lyrics create an interesting atmosphere in which listeners are able to sing along with enthusiasm while still being emotionally vulnerable.
+
+Finally, since it balanced musical performance, theatrical presentation, and emotional connection efficiently, Olivia Rodrigo's GUTS World Tour succeeded in delivering an experience that exceeded expectations. While certain moments could have benefited from greater vocal prominence, this limitation did little to lessen the overall effectiveness of the concert. Rodrigo was able to show that her appeal extends beyond catchy melodies and relatable lyrics, as it lies in her ability to make personal emotions feel seen without simplifying their complexities. By bringing together the varying sounds of SOUR and GUTS, she presented an evolving painting of growing up, one that embraces uncertainty, imperfection, and emotional contradiction. The concert's greatest achievement was not simply allowing audiences to hear songs they already loved sonically, but giving those songs new meaning through the experience of hearing and singing them together.`
+  },
+  {
     sample: true,
     type: "live",
     writer: "Sophia King",
@@ -387,17 +458,5 @@ All in all, Songs About Jane and Maroon 5’s debut album succeeded in establish
     review: `The vocal blend was the star: they gathered around a single mic and still kept every part clear.
 
 The guitar was slightly buried in the first few songs until the mix was fixed, and the slowed-down encore showed how well they listen to each other.`
-  },
-  {
-    sample: true,
-    type: "album",
-    writer: "Keziah Marie Circulado",
-    artist: "June Avenue",
-    title: "Rust & Honey",
-    genre: "Soul",
-    date: "2026-12-03",
-    sources: ["Sample source: replace with the real reference, e.g. Artist. (Year). Title [Album/Track]. Label. URL"],
-    summary: "Warm horns and slow grooves. A Sunday-morning record with a few real surprises.",
-    review: `June Avenue keep things simple and let the band breathe. The surprise is the string arrangement on the last two songs, which turns a nice record into a memorable one.`
   },
 ];
