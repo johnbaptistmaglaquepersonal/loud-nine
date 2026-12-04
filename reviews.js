@@ -104,7 +104,7 @@ const REVIEWS = [
       "Starling, L. (2016, February 16). Kelly Price talks Kanye West’s The Life of Pablo: It’s “a street parable”. The FADER.",
       "West, K. (2016). The life of Pablo [Album; 20-track version]. G.O.O.D. Music; Def Jam Recordings."
     ],
-    summary: "A prayer opens Kanye West’s The Life of Pablo. A few minutes later, the album moves into a verse about sexual desire.",
+    summary: "How The Life of Pablo jumps between faith, sex, fame and loneliness, and why those clashing moods end up being the point of the album.",
     review: `A prayer opens Kanye West’s The Life of Pablo. A few minutes later, the album moves into a verse about sexual desire. These shifts establish a musical self-portrait that allows contradictory emotions to share the same space. Released in 2016, the album finds much of its appeal in that freedom. Its individual songs offer distinct listening experiences while contributing to a broader picture of the artist presented through the music.
 
 The recording process provides some context for this variety. Chance the Rapper recalled that the project expanded during their collaboration, with several songs completed close to release. “Ultralight Beam” was initially intended to close the album before becoming its opening track (Leight, 2016). Such changes suggest that the work developed through collaboration, with its shape remaining open as new ideas emerged. Kelly Price’s account offers further insight into its direction. She explained that West wanted a church feeling on “Ultralight Beam” and described the album as encompassing difficult experiences alongside the possibility of redemption (Starling, 2016).
