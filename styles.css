@@ -76,8 +76,9 @@ nav a:hover{background:var(--ink);color:var(--bg)}
 .filters button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .status{font:600 14px var(--ui);color:var(--mute);margin:14px 0 0;min-height:20px}
 .status button{font:700 14px var(--ui);background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;padding:0 4px}
-.posts{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:18px;margin-top:20px;align-items:start}
-.post{background:var(--card);border-radius:var(--radius);padding:14px 14px 18px;border-top:6px solid var(--c)}
+.posts{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:1fr;gap:18px;margin-top:20px;align-items:stretch}
+.post{background:var(--card);border-radius:var(--radius);padding:14px 14px 18px;border-top:6px solid var(--c);display:flex;flex-direction:column;align-items:flex-start}
+.post>*{max-width:100%}.post .sleeve{width:100%}
 .sleeve{aspect-ratio:1;width:100%;border-radius:var(--radius-sm);overflow:hidden;display:block;margin-bottom:12px}
 .sleeve svg,.sleeve img{width:100%;height:100%;display:block;object-fit:cover}
 body[data-sleeve=round] .sleeve{border-radius:28px}
@@ -138,3 +139,8 @@ body.m-open{overflow:hidden}
 .post .hl,.m-head .hl{font:600 15px/1.35 var(--ui);margin:4px 0 6px;color:var(--ink,inherit)}
 .m-head .hl{font-size:17px}
 .m-fig{margin:22px 0}.m-fig img{display:block;width:100%;height:auto;border-radius:var(--r,12px)}.m-fig figcaption{font:500 13px/1.4 var(--ui);color:var(--mute);margin-top:8px;font-style:italic}
+/* Equal cards: clamp the text and pin the buttons to the bottom */
+.post .credit,.post h4,.post .hl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.post .sum{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.post .listen{margin-top:auto;margin-bottom:0;padding-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.chip.t-sample{margin-left:0}

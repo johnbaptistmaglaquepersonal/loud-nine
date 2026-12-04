@@ -146,7 +146,7 @@ The album’s emotional variety gives its self-portrait depth. Memorable perform
       "Live at Carnegie Hall Album Cover. (2026, October 9). Bandcamp. https://cameronwinter.bandcamp.com/album/live-at-carnegie-hall",
       "Rolling Stone. (2019, December 8). The 27 Club: A Brief History. Rolling Stone. https://www.rollingstone.com/culture/culture-lists/the-27-club-a-brief-history-17853/robert-johnson-26971/"
     ],
-    summary: "Cameron Winter makes his first live album as one of the youngest performers to headline a show at the prestigious Carnegie Hall. After skyrocketing in fame as the frontman of the rock band Geese, Live at Carnegie Hall attempts to respond to the question lingering in fans' minds: Can Cameron Winter truly be the voice of a generation with only one album?",
+    summary: "A look at Cameron Winter's piano-only show at Carnegie Hall, and whether one solo album is enough to call him the voice of a generation.",
     review: `It's impossible to write about Cameron Winter's Live at Carnegie Hall without bringing attention to the theatrics surrounding it. The album was recorded at a one-night only concert at the prestigious Carnegie Hall, where acclaimed classical and symphonic artists have performed. The view from that stage has been shared by Leonoard Bernstein, Jon Batiste, Bob Dylan, and Frank Sinatra (Carnegie Hall, 2019).
 
 On December 11, 2025, Cameron Winter, the 23-year-old frontman of Geese—the rock band that suddenly took the world by storm with their 2025 record, Getting Killed, received the very same view. The rockstar took the stage, adorned with only a grand piano and a microphone.

@@ -89,7 +89,7 @@
       : sleeve(r);
     return '<div class="sleeve">' + pic + "</div>" + (r.image && r.credit && !noCredit ? '<p class="credit">' + esc(r.credit) + "</p>" : "");
   }
-  const tags = (r) => '<span class="chip t-' + r.type + '">' + TYPES[r.type].name + "</span>" + (r.sample ? '<span class="chip t-sample">Sample</span>' : "");
+  const tags = (r) => '<div class="tags"><span class="chip t-' + r.type + '">' + TYPES[r.type].name + "</span>" + (r.sample ? '<span class="chip t-sample">Sample</span>' : "") + "</div>";
   const headline = (r) => (r.headline ? '<p class="hl">' + esc(r.headline) + "</p>" : "");
   const heading = (r) => (r.type === "live" ? esc(r.title) : esc(r.artist) + " <i>· " + esc(r.title) + "</i>");
   function extras(r) {
