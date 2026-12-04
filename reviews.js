@@ -73,8 +73,8 @@ const ABOUT = {
   title: "Hi, we're Group 2",
   text: [
     "Hi! We're Group 2 from IDS 121.15i, Section L. There are nine of us, and our music tastes are all over the place. Put our playlists side by side and they barely overlap, which is honestly what made this project fun.",
-    "For our final project, each of us picked one of three options to review: an album, two tracks from two different albums, or a live performance. We put all of them together here, so expect a bit of everything. Click a name below to read that person's review.",
-    "About the design: we wanted the site to feel like the year-end music recaps everyone posts, so we went with a dark page and bright colors. Each color stands for one kind of review (blue for albums, pink for tracks, green for live performances), so you can tell them apart at a glance. The whole group had a say in how it looks, from the colors down to the words on this page."
+    "For our final project, each of us picked an album and wrote a review of it (one of them is even a live album). We put all of them together here, so expect a bit of everything. Click a name below to read that person's review.",
+    "About the design: we wanted the site to feel like the year-end music recaps everyone posts, so we went with a dark page and bright colors. The bright colors and the album covers on every card are there to make it easy to scroll through and pick what to read. The whole group had a say in how it looks, from the colors down to the words on this page."
   ],
   writersTitle: "The writers",
   bios: {
@@ -99,7 +99,7 @@ const WELCOME = {
   intro: "Welcome to Loud Nine, Group 2's music blog for IDS 121.15i. Here's a quick guide to getting around.",
   steps: [
     { title: "Start with About us", text: "Meet the nine of us and read about the idea behind the blog and its design. Everything here was a group effort, from the reviews to the look of the page." },
-    { title: "Scroll down for the reviews", text: "The reviews are at the bottom of the page. You can filter them by album, track or live performance, or click a writer's name to see only their reviews." },
+    { title: "Scroll down for the reviews", text: "The reviews are at the bottom of the page. You can also click a writer's name to see only their review." },
     { title: "Listen while you read", text: "Every review has Spotify and YouTube buttons that take you straight to the music we wrote about." },
     { title: "Click See more", text: "This opens the full review with its references, plus a player so you can listen to the work right there." }
   ],
