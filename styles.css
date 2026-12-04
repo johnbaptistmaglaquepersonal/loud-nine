@@ -167,3 +167,10 @@ body.m-open{overflow:hidden}
 .m-sub{font:800 19px/1.2 var(--display);font-stretch:110%;margin:26px 0 8px}
 .m-body sup.fn a{color:var(--c,var(--live));text-decoration:none;font-weight:700;padding:0 1px}
 .refs.foot{margin-bottom:0}
+/* Soft glow and faint dot pattern behind the page (follows the palette colours) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 10%,transparent) 1px,transparent 1.7px) 0 0/22px 22px,
+  radial-gradient(ellipse 70% 55% at 0% 0%,color-mix(in srgb,var(--track) 24%,transparent),transparent 70%),
+  radial-gradient(ellipse 60% 50% at 100% 45%,color-mix(in srgb,var(--album) 18%,transparent),transparent 70%),
+  radial-gradient(ellipse 75% 60% at 25% 100%,color-mix(in srgb,var(--live) 13%,transparent),transparent 70%),
+  linear-gradient(180deg,color-mix(in srgb,var(--bg) 82%,var(--ink)),var(--bg) 60%)}

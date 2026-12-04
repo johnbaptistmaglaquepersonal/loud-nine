@@ -33,7 +33,7 @@
   When the real reviews are in, change SAMPLE to false to remove the "sample" banner.
 */
 
-const SAMPLE = true;
+const SAMPLE = false;
 
 // Shows the "Edit design" button so visitors can try their own colors, fonts and layout.
 // Their changes only affect their own browser. Set to false to hide the button.
