@@ -20,7 +20,7 @@
   if (typeof SAMPLE !== "undefined" && SAMPLE) {
     const n = document.createElement("div");
     n.className = "note";
-    n.textContent = "Preview: these are sample reviews. The real ones are coming soon.";
+    n.textContent = "Reviews marked Sample are placeholders. The rest of the group’s reviews are coming soon.";
     document.body.prepend(n);
   }
 
@@ -89,6 +89,8 @@
       : sleeve(r);
     return '<div class="sleeve">' + pic + "</div>" + (r.image && r.credit ? '<p class="credit">' + esc(r.credit) + "</p>" : "");
   }
+  const tags = (r) => '<span class="chip t-' + r.type + '">' + TYPES[r.type].name + "</span>" + (r.sample ? '<span class="chip t-sample">Sample</span>' : "");
+  const headline = (r) => (r.headline ? '<p class="hl">' + esc(r.headline) + "</p>" : "");
   const heading = (r) => (r.type === "live" ? esc(r.title) : esc(r.artist) + " <i>· " + esc(r.title) + "</i>");
   function extras(r) {
     let h = "";
@@ -112,6 +114,8 @@
       const h = m[1] === "track" || m[1] === "episode" ? 152 : 352;
       return '<div class="embed"><iframe src="https://open.spotify.com/embed/' + m[1] + "/" + m[2] + '" height="' + h + '" loading="lazy" allow="encrypted-media" title="Spotify player"></iframe></div>';
     }
+    m = String(url).match(/youtube\.com\/playlist\?(?:.*&)?list=([A-Za-z0-9_-]+)/);
+    if (m) return '<div class="embed" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=' + m[1] + '" style="height:100%" loading="lazy" allowfullscreen title="YouTube playlist"></iframe></div>';
     m = String(url).match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
     if (m) return '<div class="embed" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/' + m[1] + '" style="height:100%" loading="lazy" allowfullscreen title="YouTube video"></iframe></div>';
     return '<p><a href="' + esc(url) + '" target="_blank" rel="noopener">Listen</a></p>';
@@ -198,7 +202,7 @@
     const rows = reviews.filter((r) => (type === "all" || r.type === type) && (!writer || r.writer === writer));
     status.innerHTML = writer ? "Showing reviews by " + esc(writer) + '<button type="button" id="clear">Show everyone</button>' : "";
     list.innerHTML = rows.length
-      ? rows.map((r) => '<article class="post" style="--c:var(' + TYPES[r.type].color + ");--on-c:var(" + TYPES[r.type].on + ')">' + art(r) + '<span class="chip t-' + r.type + '">' + TYPES[r.type].name + "</span><h4>" + heading(r) + "</h4>" + extras(r) +
+      ? rows.map((r) => '<article class="post" style="--c:var(' + TYPES[r.type].color + ");--on-c:var(" + TYPES[r.type].on + ')">' + art(r) + tags(r) + "<h4>" + heading(r) + "</h4>" + headline(r) + extras(r) +
           '<p class="by">' + byline(r) + '</p><p class="sum">' + esc(r.summary) + "</p>" + listenButtons(r) + '<button class="more" type="button" data-id="' + r.id + '" aria-haspopup="dialog">See more</button></article>').join("")
       : '<p class="empty">No reviews here yet.</p>';
     textChanged();
@@ -223,8 +227,8 @@
     modal.style.setProperty("--c", "var(" + TYPES[r.type].color + ")");
     modal.innerHTML =
       '<div class="m-inner"><button type="button" class="m-close" aria-label="Close">×</button>' +
-      '<div class="m-head"><div class="m-art">' + art(r) + '</div><div><span class="chip t-' + r.type + '">' + TYPES[r.type].name + "</span>" +
-      "<h3>" + heading(r) + "</h3>" + extras(r) + '<p class="by">' + byline(r) + "</p>" + listenButtons(r) + "</div></div>" +
+      '<div class="m-head"><div class="m-art">' + art(r) + '</div><div>' + tags(r) +
+      "<h3>" + heading(r) + "</h3>" + headline(r) + extras(r) + '<p class="by">' + byline(r) + "</p>" + listenButtons(r) + "</div></div>" +
       '<div class="m-body">' + String(r.review || "").split(/\n\s*\n/).map((p) => "<p>" + esc(p.trim()) + "</p>").join("") +
       embedFor(r.spotify) + embedFor(r.youtube) + refs(r) + "</div></div>";
     if (typeof modal.showModal === "function") modal.showModal(); else modal.setAttribute("open", "");

@@ -132,3 +132,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .m-body .refs{margin-top:20px}
 body.m-open{overflow:hidden}
 @media(max-width:560px){.m-head{grid-template-columns:96px minmax(0,1fr);gap:14px}.modal{width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}.m-inner{max-height:calc(100dvh - 16px)}}
+
+.chip.t-sample{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1.5px currentColor;margin-left:6px}
+.post .hl,.m-head .hl{font:600 15px/1.35 var(--ui);margin:4px 0 6px;color:var(--ink,inherit)}
+.m-head .hl{font-size:17px}
