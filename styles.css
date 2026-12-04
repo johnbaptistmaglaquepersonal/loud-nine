@@ -1,11 +1,11 @@
-/* Loud Nine styles: a year-end "Wrapped" recap look. Bold colour blocks, huge type, neon on near-black.
+/* Loud Nine styles: a year-end recap look. Bold colour blocks, huge type, warm sunset colours on deep plum.
    The three review-type colours are --album, --track and --live. --on-* is the text colour on top of each. */
 :root{
-  --display:'Archivo',system-ui,sans-serif;--text:'Inter',system-ui,sans-serif;--ui:'Inter',system-ui,sans-serif;
-  --radius:18px;--radius-sm:10px;--cols:3;--scale:1;
-  --bg:#0e0d12;--ink:#f6f4ef;--mute:#a9a7b3;--line:#2a2833;--card:#18171e;
-  --album:#5b5bff;--track:#ff3ea5;--live:#c8ff2e;--dot:#c8ff2e;
-  --on-album:#ffffff;--on-track:#ffffff;--on-live:#0e0d12;
+  --display:'Archivo Black',system-ui,sans-serif;--text:'Work Sans',system-ui,sans-serif;--ui:'Inter',system-ui,sans-serif;
+  --radius:24px;--radius-sm:12px;--cols:3;--scale:1;
+  --bg:#1a0f1f;--ink:#fff3e6;--mute:color-mix(in srgb,#fff3e6 65%,#1a0f1f);--line:color-mix(in srgb,#fff3e6 14%,#1a0f1f);--card:color-mix(in srgb,#fff3e6 7%,#1a0f1f);
+  --album:#ff8a3d;--track:#ff3d6e;--live:#ffd23f;--dot:#ffd23f;
+  --on-album:#0e0d12;--on-track:#ffffff;--on-live:#0e0d12;
   color-scheme:dark
 }
 *{box-sizing:border-box;min-width:0}

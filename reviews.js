@@ -74,7 +74,7 @@ const ABOUT = {
   text: [
     "Hi! We're Group 2 from IDS 121.15i, Section L. There are nine of us, and our music tastes are all over the place. Put our playlists side by side and they barely overlap, which is honestly what made this project fun.",
     "For our final project, each of us picked an album and wrote a review of it (one of them is even a live album). We put all of them together here, so expect a bit of everything. Click a name below to read that person's review.",
-    "About the design: we wanted the site to feel like the year-end music recaps everyone posts, so we went with a dark page and bright colors. The bright colors and the album covers on every card are there to make it easy to scroll through and pick what to read. The whole group had a say in how it looks, from the colors down to the words on this page."
+    "About the design: we wanted the site to feel like the year-end music recaps everyone posts, so we went with a deep plum background and warm sunset colors: orange, coral pink and golden yellow. The bright colors and the album covers on every card are there to make it easy to scroll through and pick what to read. The whole group had a say in how it looks, from the colors down to the words on this page."
   ],
   writersTitle: "The writers",
   bios: {

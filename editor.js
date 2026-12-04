@@ -10,14 +10,14 @@
   const BODY_FONTS = ["Inter", "Newsreader", "Source Serif 4", "Work Sans", "IBM Plex Mono"];
   const COLORS = [["bg", "Background"], ["ink", "Text"], ["album", "Album"], ["track", "Track"], ["live", "Live"], ["dot", "Logo dot"]];
   const DEFAULT = {
-    colors: { bg: "#0e0d12", ink: "#f6f4ef", album: "#5b5bff", track: "#ff3ea5", live: "#c8ff2e", dot: "#c8ff2e" },
-    display: "Archivo", text: "Inter", scale: 1, radius: 18, cols: 3, sleeve: "square",
+    colors: { bg: "#1a0f1f", ink: "#fff3e6", album: "#ff8a3d", track: "#ff3d6e", live: "#ffd23f", dot: "#ffd23f" },
+    display: "Archivo Black", text: "Work Sans", scale: 1, radius: 24, cols: 3, sleeve: "round",
     order: [], hidden: [], copy: {}
   };
   const PRESETS = [
-    ["Wrapped (default)", {}],
+    ["Sunset (default)", {}],
+    ["Wrapped", { colors: { bg: "#0e0d12", ink: "#f6f4ef", album: "#5b5bff", track: "#ff3ea5", live: "#c8ff2e", dot: "#c8ff2e" }, display: "Archivo", text: "Inter", radius: 18, sleeve: "square" }],
     ["Original zine", { colors: { bg: "#fbfaf7", ink: "#17171a", album: "#2f5bea", track: "#f2542d", live: "#13a07d", dot: "#f2542d" }, display: "Fraunces", text: "Newsreader", radius: 10 }],
-    ["Sunset", { colors: { bg: "#1a0f1f", ink: "#fff3e6", album: "#ff8a3d", track: "#ff3d6e", live: "#ffd23f", dot: "#ffd23f" }, display: "Archivo Black", text: "Work Sans", radius: 24, sleeve: "round" }],
     ["Riso print", { colors: { bg: "#fff6ee", ink: "#1b1a2e", album: "#3a5bd9", track: "#ff4f7b", live: "#00a88f", dot: "#ff4f7b" }, display: "Archivo Black", text: "Work Sans", radius: 2 }],
     ["Newsprint", { colors: { bg: "#ffffff", ink: "#111111", album: "#111111", track: "#5a5a5a", live: "#8a1c1c", dot: "#8a1c1c" }, display: "Playfair Display", text: "Source Serif 4", radius: 0 }],
     ["Mixtape", { colors: { bg: "#f3ead8", ink: "#2b2118", album: "#1f3d7a", track: "#d9472b", live: "#4f7a3a", dot: "#d9472b" }, display: "Caveat", text: "IBM Plex Mono", radius: 4, sleeve: "round" }]
@@ -54,7 +54,7 @@
     return d;
   }
 
-  const loaded = new Set(["Archivo", "Inter"]);
+  const loaded = new Set(["Archivo", "Archivo Black", "Inter", "Work Sans"]);
   function loadFont(f) {
     if (loaded.has(f)) return;
     loaded.add(f);
