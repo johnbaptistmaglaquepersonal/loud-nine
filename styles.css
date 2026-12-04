@@ -110,3 +110,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media(max-width:960px){.recap{grid-template-columns:repeat(2,minmax(0,1fr))}.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.hero,.intro{grid-template-columns:1fr}.swirl{max-height:360px;aspect-ratio:auto;height:60vw}}
 @media(max-width:540px){.posts{grid-template-columns:1fr}.recap{grid-template-columns:1fr}.stat.wide{grid-column:auto}.stat{min-height:150px}}
+
+/* Listen buttons */
+.listen{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.lbtn{display:inline-flex;align-items:center;gap:6px;font:700 13.5px var(--ui);text-decoration:none;padding:7px 12px 7px 9px;border-radius:99px;border:2px solid var(--line);color:var(--ink);min-height:38px}
+.lbtn svg{width:20px;height:20px;flex:none}
+.lbtn:hover{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+
+/* Full review pop-up */
+.modal{border:0;padding:0;background:transparent;color:var(--ink);width:min(820px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto}
+.modal::backdrop{background:rgba(8,8,12,.72);backdrop-filter:blur(4px)}
+.m-inner{position:relative;background:var(--bg);border-radius:var(--radius);border-top:8px solid var(--c);padding:clamp(18px,3vw,32px);max-height:calc(100dvh - 32px);overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.m-close{position:sticky;top:0;float:right;margin:-6px -6px 0 12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font:400 26px/1 var(--ui);cursor:pointer;z-index:2}
+.m-close:hover{background:var(--ink);color:var(--bg)}
+.m-head{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:start;margin-bottom:18px}
+.m-art .sleeve{margin:0}
+.m-head h3{font:800 clamp(24px,3.2vw,34px)/1.05 var(--display);font-stretch:110%;letter-spacing:-.02em;margin:10px 0 6px}
+.m-head h3 i{font-style:normal;color:var(--mute)}
+.m-body{font-size:calc(17px * var(--scale));line-height:1.65;clear:both}
+.m-body > p{margin:0 0 14px;max-width:66ch}
+.m-body .refs{margin-top:20px}
+body.m-open{overflow:hidden}
+@media(max-width:560px){.m-head{grid-template-columns:96px minmax(0,1fr);gap:14px}.modal{width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}.m-inner{max-height:calc(100dvh - 16px)}}

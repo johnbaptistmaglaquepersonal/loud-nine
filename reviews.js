@@ -17,7 +17,9 @@
     review    the full review. Separate paragraphs with a blank line inside the backticks.
     image     (optional) a cover or photo URL, or a file in the images folder like "images/my-cover.jpg"
     credit    (optional) caption for the image, e.g. "Album cover: XYZ Records"
-    listen    (optional) a Spotify or YouTube link; it becomes a player inside "See more"
+    spotify   (optional) the Spotify link for the album/track/performance (open.spotify.com/...)
+    youtube   (optional) the YouTube link (youtube.com/watch?v=... or youtu.be/...)
+              Each link shows as a button on the card and a player in the "See more" pop-up.
     sources   the references you used, one per line in the list, e.g.
               ["Smith, J. (2026). Title of article. Website. https://example.com"]
               They show in a "References" list at the end of the review.

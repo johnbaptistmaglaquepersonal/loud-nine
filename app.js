@@ -9,8 +9,12 @@
   const esc = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, (m) => "&#" + m.charCodeAt(0) + ";");
   const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
 
+  const isSpotify = (u) => /^https:\/\/open\.spotify\.com\//.test(String(u || ""));
+  const isYouTube = (u) => /^https:\/\/(www\.|m\.|music\.)?(youtube\.com|youtu\.be)\//.test(String(u || ""));
   const reviews = REVIEWS.filter((r) => TYPES[r.type])
-    .map((r, i) => ({ ...r, id: i }))
+    .map((r, i) => ({ ...r, id: i,
+      spotify: isSpotify(r.spotify) ? r.spotify : isSpotify(r.listen) ? r.listen : "",
+      youtube: isYouTube(r.youtube) ? r.youtube : isYouTube(r.listen) ? r.listen : "" }))
     .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
 
   if (typeof SAMPLE !== "undefined" && SAMPLE) {
@@ -113,6 +117,16 @@
     return '<p><a href="' + esc(url) + '" target="_blank" rel="noopener">Listen</a></p>';
   }
 
+  const SPOTIFY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".18"/><path d="M6.5 9.2c3.6-1.1 7.7-.8 11 1M7.2 12.4c3-.9 6.3-.6 9.1.9M7.9 15.4c2.4-.6 4.8-.4 7 .7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  const YOUTUBE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" opacity=".18"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>';
+  function listenButtons(r) {
+    if (!r.spotify && !r.youtube) return "";
+    return '<div class="listen">' +
+      (r.spotify ? '<a class="lbtn spotify" href="' + esc(r.spotify) + '" target="_blank" rel="noopener" aria-label="Listen on Spotify: ' + esc(r.title) + '">' + SPOTIFY_ICON + "Spotify</a>" : "") +
+      (r.youtube ? '<a class="lbtn youtube" href="' + esc(r.youtube) + '" target="_blank" rel="noopener" aria-label="Watch on YouTube: ' + esc(r.title) + '">' + YOUTUBE_ICON + "YouTube</a>" : "") +
+      "</div>";
+  }
+
   // Group 2 Wrapped: stats worked out from the reviews
   (function recap() {
     const el = document.getElementById("recap");
@@ -185,7 +199,7 @@
     status.innerHTML = writer ? "Showing reviews by " + esc(writer) + '<button type="button" id="clear">Show everyone</button>' : "";
     list.innerHTML = rows.length
       ? rows.map((r) => '<article class="post" style="--c:var(' + TYPES[r.type].color + ");--on-c:var(" + TYPES[r.type].on + ')">' + art(r) + '<span class="chip t-' + r.type + '">' + TYPES[r.type].name + "</span><h4>" + heading(r) + "</h4>" + extras(r) +
-          '<p class="by">' + byline(r) + '</p><p class="sum">' + esc(r.summary) + '</p><button class="more" type="button" data-id="' + r.id + '">See more</button></article>').join("")
+          '<p class="by">' + byline(r) + '</p><p class="sum">' + esc(r.summary) + "</p>" + listenButtons(r) + '<button class="more" type="button" data-id="' + r.id + '" aria-haspopup="dialog">See more</button></article>').join("")
       : '<p class="empty">No reviews here yet.</p>';
     textChanged();
   }
@@ -198,22 +212,35 @@
     if (e.target.id === "clear") { writer = null; draw(); }
   });
 
-  // See more / See less (the full review, the player, then References)
+  // See more: a pop-up with the full review, players, listen buttons and References
+  const modal = document.createElement("dialog");
+  modal.className = "modal";
+  modal.setAttribute("aria-label", "Full review");
+  document.body.appendChild(modal);
+  let opener = null;
+  function openReview(r, from) {
+    opener = from || null;
+    modal.style.setProperty("--c", "var(" + TYPES[r.type].color + ")");
+    modal.innerHTML =
+      '<div class="m-inner"><button type="button" class="m-close" aria-label="Close">×</button>' +
+      '<div class="m-head"><div class="m-art">' + art(r) + '</div><div><span class="chip t-' + r.type + '">' + TYPES[r.type].name + "</span>" +
+      "<h3>" + heading(r) + "</h3>" + extras(r) + '<p class="by">' + byline(r) + "</p>" + listenButtons(r) + "</div></div>" +
+      '<div class="m-body">' + String(r.review || "").split(/\n\s*\n/).map((p) => "<p>" + esc(p.trim()) + "</p>").join("") +
+      embedFor(r.spotify) + embedFor(r.youtube) + refs(r) + "</div></div>";
+    if (typeof modal.showModal === "function") modal.showModal(); else modal.setAttribute("open", "");
+    document.body.classList.add("m-open");
+    modal.querySelector(".m-close").focus();
+  }
+  function closeReview() {
+    if (modal.open) { if (typeof modal.close === "function") modal.close(); else modal.removeAttribute("open"); }
+  }
+  modal.addEventListener("close", () => { document.body.classList.remove("m-open"); modal.innerHTML = ""; if (opener) opener.focus(); });
+  modal.addEventListener("click", (e) => { if (e.target === modal || e.target.closest(".m-close")) closeReview(); });
   document.addEventListener("click", (e) => {
     const b = e.target.closest(".more");
-    if (!b) return;
-    let box = b.nextElementSibling;
-    if (!box || !box.classList.contains("full")) {
-      const r = reviews.find((x) => String(x.id) === b.dataset.id);
-      box = document.createElement("div");
-      box.className = "full";
-      box.innerHTML = String(r.review || "").split(/\n\s*\n/).map((p) => "<p>" + esc(p.trim()) + "</p>").join("") + embedFor(r.listen) + refs(r);
-      b.after(box);
-      b.textContent = "See less";
-      return;
-    }
-    box.hidden = !box.hidden;
-    b.textContent = box.hidden ? "See more" : "See less";
+    if (!b || document.body.classList.contains("de-editing")) return;
+    const r = reviews.find((x) => String(x.id) === b.dataset.id);
+    if (r) openReview(r, b);
   });
 
   draw();
