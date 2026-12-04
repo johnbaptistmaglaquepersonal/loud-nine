@@ -275,21 +275,103 @@ The Feels is an all-english, disco-pop and dance-pop that feels vibrant and colo
 The final track in the album is a remix of the title track, SCIENTIST, that brings a stronger house-pop genre to the song. Unfortunately, the fast beats of the remix with the slow vocals sometimes seem like it’s clashing with each other, however, in the parts where there are no vocals, the instrumental does well in encapsulating the funk and groove of the track with the trumpets, and the final chorus had a very nice build-up where the vocals and the instrumentals worked well together.`
   },
   {
-    sample: true,
     type: "album",
     writer: "Miguel Yu",
-    artist: "Glass Harbor",
-    title: "Low Tide Radio",
-    genre: "Dream pop",
-    date: "2026-12-05",
+    artist: "Taylor Swift",
+    title: "folklore",
+    genre: "Indie folk",
+    date: "2026-12-04",
+    spotify: "https://open.spotify.com/album/2fenSS68JI1h4Fo296JfGr",
+    youtube: "https://www.youtube.com/playlist?list=OLAK5uy_nWgO-2lNMsx90439Yx0xTWCGIktUc74e8",
+    image: "images/folklore-cover.jpg",
+    credit: "Taylor Swift – folklore Album Cover",
     sources: [
-      "Sample source: Glass Harbor. (2026). Low Tide Radio [Album]. Example Records.",
-      "Sample source: Doe, A. (2026, March 3). Glass Harbor talk about Low Tide Radio. Example Music Magazine. https://example.com/glass-harbor"
+      "Mapes, J. (2020, July 27). Taylor Swift: Folklore album review. Pitchfork. https://pitchfork.com/reviews/albums/taylor-swift-folklore/",
+      "Strauss, M., & Minsker, E. (2020, July 24). Taylor Swift releases new album folklore: Listen and read the full credits. Pitchfork. https://pitchfork.com/news/taylor-swift-releases-new-album-folklore-listen-and-read-the-full-credits/"
     ],
-    summary: "A foggy, patient record that is best heard on a late bus ride home.",
-    review: `The synths sit far back in the mix, so every song sounds like it is coming from a radio in the next room.
+    summary: "Why folklore's quiet sound and made-up characters still feel personal, from the cardigan, august and betty love triangle to the songs that start to blur together.",
+    review: `Taylor Swift's folklore, released in July 2020, takes a much quieter direction compared to her earlier pop albums. The album uses soft piano, acoustic guitar, gentle percussion, and layered vocals to create a relaxed and melancholic sound. What I particularly enjoy about folklore is its storytelling. Even though some songs follow fictional characters, the emotions behind them feel familiar and relatable. It feels like listening to different people's memories, with some stories bringing back feelings that listeners may have experienced themselves.
 
-The middle stretch drags a little, but the closing track is the best thing the band has made.`
+One of the most interesting parts of the album is the connection between "cardigan," "august," and "betty." Together, the three songs tell the story of a teenage love triangle from three different perspectives. I like how listeners have to piece together what happened through each character's version of events. Among the three, "august" is my favourite. Its dreamy instrumentals and steady rhythm capture the feeling of looking back on a summer romance that was never meant to last. The song has a nostalgic quality that makes it feel like remembering something you wish could have lasted longer.
+
+[image: images/folklore-era.jpg | Taylor Swift in the folklore era, representing the stories of cardigan, august, and betty.]
+
+The album's production also deserves attention. Most of its songs use relatively simple arrangements, allowing Taylor's vocals and lyrics to stand out. In "cardigan," the repeating piano and gentle percussion create a melancholic atmosphere that fits the song's theme of remembering a past relationship. "exile," featuring Justin Vernon of Bon Iver, takes a different approach by using two contrasting voices. Taylor's softer vocals blend with Vernon's deeper voice, making the song sound like two people trying to understand a relationship that has already fallen apart. Their overlapping vocals add to the feeling that neither person is really listening to the other.
+
+Another track worth mentioning is "mirrorball." Its shimmering instrumentals give it a dreamy sound, while the lyrics explore insecurity and the pressure to meet other people's expectations. I find the contrast interesting because the song sounds light and delicate despite its more vulnerable message. It also feels especially fitting for Taylor, whose public image and personal life have always been under attention.
+
+Released during the COVID-19 pandemic, folklore was created remotely with collaborators Aaron Dessner and Jack Antonoff (Strauss & Minsker, 2020). Its reflective sound and themes of loneliness, relationships, and memories suited a time when many people were spending more time alone.
+
+[image: images/folklore-long-pond.jpg | Taylor Swift recording and performing songs from folklore during The Long Pond Studio Sessions.]
+
+The album can also be understood through Hans-Georg Gadamer's concept of the Fusion of Horizons. This idea explains how people interpret art through their own experiences and perspectives. For example, even if Taylor wrote "august" from a fictional character's point of view, listeners can connect the song to their own relationships or memories. Its meaning can therefore be different for every person who listens to it.
+
+While I enjoy the album, some of its tracks can sound quite similar because of the consistent use of soft instrumentals and melancholic melodies. This can make certain songs blend together, especially when listening to the entire album in one sitting. Still, I think this consistency helps create the atmosphere that makes folklore recognizable. Overall, it is an album I keep coming back to because of its storytelling and emotional songwriting. I like how Taylor can make fictional situations feel personal, even when they have nothing to do with my own experiences. For me, folklore feels like remembering something that may never have happened to me, yet somehow still feels familiar.`
+  },
+  {
+    type: "album",
+    writer: "Kacey Dela Rosa",
+    artist: "Olivia Rodrigo",
+    title: "you seem pretty sad for a girl so in love",
+    headline: "Cupid Must Have Terrible Aim: The Bittersweet Romance of Olivia Rodrigo",
+    genre: "Pop",
+    date: "2026-12-04",
+    spotify: "https://open.spotify.com/album/3WZZF72ihlKPZBS4zSsNHl",
+    youtube: "https://www.youtube.com/playlist?list=OLAK5uy_n-ILXqnNS71YHbWdlXOaQ_jx9d1l_8C2I",
+    image: "https://i.scdn.co/image/ab67616d0000b2735cf234eeb7a2edf44bf64a46",
+    credit: "you seem pretty sad for a girl so in love album cover. Image via Spotify.",
+    sources: [],
+    summary: "How Olivia Rodrigo's third album splits into a giddy half and a sad half, and why its messier take on love makes it more interesting than a typical love album.",
+    review: `Love has a rather impressive public relations team. It is sold to us in grand gestures, rose-colored afternoons, and the promise that finding the right person will somehow make everything else fall into place. But what happens when the person you love becomes both your favorite part of the day and the reason you cannot sleep at night? In you seem pretty sad for a girl so in love, Olivia Rodrigo seems determined to investigate this inconvenient little contradiction. Her third studio album is not quite a celebration of romance, nor is it another straightforward collection of heartbreak anthems. Instead, it explores the strange territory between loving someone and slowly losing yourself in the process. Cupid, apparently, has terrible aim.
+
+An intriguing element of this record is the way in which it reflects this contradiction. Continuing to collaborate with producer Dan Nigro, Rodrigo expands on her previous predominantly pop punk sound, and incorporates a variety of genres including new wave, synth-pop, alternative and acoustic music. The record has a dreamlike quality to it, as if it were from a ‘coming of age’ movie; however, unlike many films of this genre, it does not appear that the protagonist is yet aware that there is no definite happy ending. Throughout the record, Rodrigo skillfully contrasts light, upbeat music with a more anxious mood. Various instruments, including guitar, synths, piano and strings are used to convey different emotions. Despite the often love-themed, beautifully melodic music, there appears to be an underlying implication that although love can be wonderful, it is not always as straightforward as it may seem.
+
+This duality is emphasised by the record’s two sectioned halves. The initial seven tracks, labelled as Girl So in Love, explore the exhilaration which accompanies new love. Rodrigo effectively elevates everyday experiences into a movie-like narrative, and imbues even the most minute elements of attraction with a sense of magic. Much like new lovers often do, the lively music and heavenly vocals reflect an illogical positive attitude, despite an individual’s complete lack of outstanding achievements and yet somehow still managing to feel like the most fascinating person in the world. In contrast, “honeybee” is a more subdued track, and is centred around feelings of tenderness and caring. Nevertheless, even these apparently simple songs about love still hint at a level of reliance. Rodrigo’s joy appears so inextricably bound up with another person that it can at times be challenging to ascertain where true loyalty ends and a lack of self-identity begins.
+
+As the album progresses, however, the positive tint on the album soon begins to wane. The track ‘purple’ effectively reflects the combination of two people’s identities in a relationship. Complicated vocal harmonies are accompanied by driving and incessant instrumentation to form a seductive yet uneasy atmosphere. Similarly, one can become so caught up in someone that their personal wants and needs can start to become less distinct. Although at first this can feel close and affectionate, it can later become stifling. Musically, this is a highly effective way to convey the paradox of a relationship which may appear lovely on the surface, but is in fact far more intricate in reality.
+
+Rodrigo’s lyrical content is especially moving throughout the second section of the album, You Seem Pretty Sad. Unlike previously, the album moves away from its typically upbeat and love orientated theme to adopt a mood of greater melancholy. Accompanied by an acoustic guitar melody, this track then intensifies as stronger drum beats and growing string lines are incorporated. In a similar fashion, Rodrigo’s voice transitions from a subdued tone to almost a pitifully expressive style. Importantly, it is understood that although someone may have genuine feelings for another, their love is not always sufficient to mend all of that person’s issues. Significantly, although love is often likened to medicine, this track is aware of its inadequacies. Occasionally, those in possession of the ‘medicine’ simply do not have the ability to heal.
+
+Furthermore, the track "what's wrong with me," includes Robert Smith from The Cure. Alongside being a compelling addition to the track, his inclusion enhances the overall mood of sadness. The ethereal synth background combined with Rodrigo and Smith’s differing vocal styles effectively convey the confusion which can occur within a problematic relationship. Rodrigo’s vocals appear progressively more unsure, and Smith’s voice successfully accentuates the track’s subdued sense of despondency. Interestingly, these two very different musicians have successfully merged their styles and created a blend of both delicacy and subdued desolation in relation to themes of love.
+
+Perhaps the most affecting piece of music is the final track titled ‘cigarette smoke.’. Starting acoustically, it then progresses into an increasingly elaborate soundscape and resembles the fading away of a previously comforting environment. Rodrigo analyses her experience in a relationship post-breakdown. As well as mourning for someone else, she also recognises the unpleasant reality that relationships can sometimes conclude for insufficiently bad reasons. Unlike many other love stories, there is neither an epic act of infidelity which facilitates hatred of past experiences, nor an easy scapegoat to direct one’s fondness towards with ill will. Rather, there exists only the regret at having cared for somebody who no longer wanted to. As the music becomes more elaborate, so too does Rodrigo’s voice, and thus the track exerts a cathartic quality. However, in contrast to a traditional ending, Rodrigo’s strong vocal delivery suggests that the conclusion is more of an unresolved query.
+
+Despite a few areas where the album reiterates themes and where progression between sections might have been further considered, overall it remains largely successful. Occasionally, the production does not quite match the strength of the lyrical content. Nonetheless, these issues do not detract greatly from the album’s highlights. Indeed, by analysing and discussing the more unsavoury aspects of love, it can be argued that the record possesses an element of maturity which sets it apart from a typical love themed album.
+
+Although she is so in love, it appears that our protagonist does recognise a common theme that is often absent from love songs– that although people can show you affection, they may not always understand you. Likewise, even if someone is in love with you, this does not always result in happiness for you. Rather than illustrating love as an idyllic place, Rodrigo shows how it can simultaneously invigorate and confuse someone. Perhaps Cupid should take some tuition in archery! Nonetheless, Rodrigo has provided us with much more captivating material than an ideal love narrative. She has shown that frequently the most enchanting songs are inspired by relationships which have not functioned as well as hoped`
+  },
+  {
+    type: "album",
+    writer: "Mateo Severino",
+    artist: "Maroon 5",
+    title: "Songs About Jane",
+    genre: "Pop rock",
+    date: "2026-12-04",
+    spotify: "https://open.spotify.com/album/7gGcnUEEQgIMV2JRwVQbrF",
+    youtube: "https://www.youtube.com/playlist?list=OLAK5uy_miihNoza4ukqBJAhVKTs5i7mX8cRtjoZo",
+    image: "https://i.scdn.co/image/ab67616d0000b273fb869ab46e93e7069c67134f",
+    credit: "Songs About Jane album cover. Image via Spotify.",
+    sources: [],
+    summary: "A walk through Maroon 5's debut and how it mixes funk grooves and pop rock with songs about messy relationships, from “Harder to Breathe” to “Sweetest Goodbye.”",
+    review: `Artists focus on making their albums memorable through catchy songs or emotional hooks; Maroon 5’s debut album, Songs About Jane, manages to do both. Released in 2002, this twelve-track album combines pop rock, funk, and R&B influences to create a sound that is upbeat, energetic, yet smooth, emotional, and sometimes melancholic. The album explores an emotionally expressive side beyond the catchy popular singles; it delves into the nuances of romantic relationships, talking about attraction, frustration, regret, and the difficulty of letting someone go. What makes Songs About Jane so effective is how Maroon 5 balances these emotions and musical styles to create a relatable and enjoyable listening experience about realistic, complicated relationships without losing its emotional depth.
+
+The album starts off strong with sharp, heavy-sounding guitar riffs and a catchy drumbeat. “Harder to Breathe” steps away from the soft and sentimental vibes of what is expected in a complicated relationship and instead focuses on the frustration and impatience of the couple, putting us straight into the climax before reaching the falling action of the breakup. Adam Levine’s aggressive vocal delivery and tone really help define the energetic rhythm of the song and express the emotional exhaustion and turmoil being faced. This brings up the idea of a song being able to sound upbeat and high-energy while the emotions behind it are uncomfortable.
+
+This brings the album to its second track, “This Love.” One of the bigger hits of this album, it continues to balance between the emotional conflict and the groovy, funky musical aspect. The song contains an interesting funky guitar rhythm with a more prominent bassline. The repetitive, catchy groove was so recognizable that it turned into the pop-rock hit it was. Levine’s vocals, again, were the highlight of this track, moving smoothly between the more melodic phrases and the forceful expressions, giving the song a feeling of confidence yet vulnerability. Rather than making a slow, gloomy, melancholic heartbreak anthem, Maroon 5 returns to catchier, upbeat yet emotional, edgy lyrics.
+
+The album then follows through with the funky guitar work and the restless rhythm in “Shiver”, which is complemented by the quick and sharp groove of Levine’s singing.
+
+Skipping ahead to track 5, “Tangled” feels like a more subdued and melodic version of “Shiver.” Both songs have really funky guitar riffs that are catchy and different from the normal straightforward beat that is expected in pop songs. The songs sound like they convey emotional uncertainty while still experimenting with different musical moods.
+
+This then brings us back to track 4, “She Will Be Loved.” Probably the most notable of the songs on this album, it completely shifts gears from the funky and experimental restless rhythms of the other songs on this album and focuses on a more emotional track. The guitar is arranged in a more gentle, consistent manner, and Levine’s vocals take center stage, creating a feeling of longing. The atmosphere in this song completely shifts the mood of the album, from the rough, edgy heartbreak to a more emotionally invested yearning mood.
+
+This atmosphere is carried into “Must Get Out” and “Sunday Morning,” the 2nd most listened-to song on the album. This shows how Maroon 5 can masterfully create contrasting moods, from the escapism of “Must Get Out” to the relaxed, warm yearning of “Sunday Morning.” This also shows the crazy range they have as a band to jump from those upbeat tracks earlier on to the more sentimental pieces. Everything about “Sunday Morning” feels relaxing and warm, keeping audiences listening to it constantly as they relate to the idea of falling in love this type of way.
+
+As the album progresses, “Secret,” “Through with You,” and “Not Coming Home” return to the tension and uncertainty that characterize its earlier songs. “Secret” feels restrained and intimate, while “Through with You” carries a sharper sense of frustration. “Not Coming Home” brings the album’s relationship-centered themes back into focus. Together, these songs reinforce the impression that Songs About Jane is less concerned with presenting romance as an ideal experience and more interested in exploring its contradictions. Love can be exciting, comforting, exhausting, and disappointing, sometimes within the same relationship.
+
+The album closes with “Sweetest Goodbye,” which combines the album's softer melodic qualities with the funky grooves to show that separation from relationships is not black and white and is more of a spectrum. Its slower pace yet rockier sound gives listeners the vibe of all the previous songs as a whole, sharing its emotional uncertainty overall. Maroon 5 chooses to close the album in a different atmosphere from the rest of the songs, giving that sense of closure yet leaving it open to interpretation.
+
+All in all, Songs About Jane and Maroon 5’s debut album succeeded in establishing their musical identity. It feels both accessible to listen to and so relatable, expressive, and unique. Its pop-rock aspects mixed with funk, and especially Adam Levine’s vocals, give Songs About Jane a distinct charm. Maroon 5 excels in creating atmospheres that emotionally attach to the listeners, be it the more perplexing and uncomfortable emotions or the melancholic yearning for exciting love. Through its musical versatility and recognizable sound, Maroon 5 creates a debut album that will remain iconic as one of the most well-known debut albums of all time.`
   },
   {
     sample: true,
@@ -305,19 +387,6 @@ The middle stretch drags a little, but the closing track is the best thing the b
     review: `The vocal blend was the star: they gathered around a single mic and still kept every part clear.
 
 The guitar was slightly buried in the first few songs until the mix was fixed, and the slowed-down encore showed how well they listen to each other.`
-  },
-  {
-    sample: true,
-    type: "track",
-    writer: "Kacey Dela Rosa",
-    artist: "KORA KORA",
-    title: "Night Market",
-    album: "Soft Machines",
-    genre: "Electronic",
-    date: "2026-12-03",
-    sources: ["Sample source: replace with the real reference, e.g. Artist. (Year). Title [Album/Track]. Label. URL"],
-    summary: "A soft, looping track that works in the background and still rewards close listening.",
-    review: `The beat barely changes, but small details keep arriving: a vocal chop here, a new synth layer there. It is the clearest highlight of Soft Machines.`
   },
   {
     sample: true,
