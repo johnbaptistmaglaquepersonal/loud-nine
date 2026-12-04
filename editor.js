@@ -1,4 +1,4 @@
-// Decibel design editor: lets any visitor restyle the page in their own browser.
+// Take Ten design editor: lets any visitor restyle the page in their own browser.
 // Changes are saved only in that visitor's browser. "Copy share link" puts the design in a link
 // that anyone can open to see (and keep) the same look. Nothing changes the live site for everyone.
 (function () {

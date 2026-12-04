@@ -1,4 +1,4 @@
-// Decibel page logic. You shouldn't need to edit this file: content lives in reviews.js.
+// Take Ten page logic. You shouldn't need to edit this file: content lives in reviews.js.
 (function () {
   const TYPES = {
     album: { name: "Album", plural: "Albums", color: "--album", on: "--on-album" },

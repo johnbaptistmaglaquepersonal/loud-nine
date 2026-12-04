@@ -1,4 +1,4 @@
-# Decibel
+# Take Ten
 
 A music review blog for IDS 121.15i, Basic Music Research and Criticism (final group project).
 

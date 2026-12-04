@@ -1,5 +1,5 @@
 /*
-  DECIBEL: ALL THE CONTENT LIVES IN THIS FILE
+  TAKE TEN: ALL THE CONTENT LIVES IN THIS FILE
   =============================================
   To add a review, copy one of the { ... } blocks below, paste it into the list,
   and change the text. Keep the quotes "like this" and the comma after each block.
@@ -67,7 +67,7 @@ const ABOUT = {
   tagline: "Our music reviews for the semester, all in one place.",
   title: "Hi, we're Group 2",
   text: [
-    "Decibel is where the ten of us put the music reviews we wrote for class. Each of us reviewed one album, one live performance, and two songs from two different albums. We all listen to pretty different stuff, so expect a bit of everything.",
+    "Take Ten is where the ten of us put the music reviews we wrote for class. Each of us reviewed one album, one live performance, and two songs from two different albums. We all listen to pretty different stuff, so expect a bit of everything.",
     "We didn't give ratings. We just wrote about what we heard and what we thought of it. The color tells you what kind of review it is, and you can tap a name to see just that person's reviews."
   ],
   writersTitle: "The writers",
