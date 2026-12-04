@@ -87,6 +87,24 @@ const ABOUT = {
   }
 };
 
+/*
+  WELCOME POP-UP: shows when the page loads. Set WELCOME = null to turn it off.
+  Each step has a title and text. Keep it short.
+*/
+const WELCOME = {
+  title: "Hi, Dr. Francisco!",
+  intro: "Welcome to Loud Nine, Group 2's music blog for IDS 121.15i. Here's a quick guide to getting around.",
+  steps: [
+    { title: "Start with About us", text: "Meet the nine of us and read about the idea behind the blog and its design. Everything here was a group effort, from the reviews to the look of the page." },
+    { title: "Scroll down for the reviews", text: "The reviews are at the bottom of the page. You can filter them by album, track or live performance, or click a writer's name to see only their reviews." },
+    { title: "Listen while you read", text: "Every review has Spotify and YouTube buttons that take you straight to the music we wrote about." },
+    { title: "Click See more", text: "This opens the full review with its references, plus a player so you can listen to the work right there." }
+  ],
+  aboutButton: "Go to About us",
+  closeButton: "Start exploring",
+  tabLabel: "Guide"
+};
+
 const REVIEWS = [
   {
     type: "album",

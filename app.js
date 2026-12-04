@@ -216,6 +216,40 @@
     if (e.target.id === "clear") { writer = null; draw(); }
   });
 
+  // Welcome pop-up with how to get around (WELCOME in reviews.js)
+  if (typeof WELCOME !== "undefined" && WELCOME && !location.hash.startsWith("#design=")) {
+    const wd = document.createElement("dialog");
+    wd.className = "modal welcome";
+    wd.setAttribute("aria-labelledby", "w-title");
+    wd.innerHTML = '<div class="m-inner"><button type="button" class="m-close" aria-label="Close">×</button>' +
+      '<p class="w-kicker">' + esc(document.title.split("·")[0].trim()) + '</p><h2 id="w-title">' + esc(WELCOME.title) + "</h2>" +
+      '<p class="w-intro">' + esc(WELCOME.intro) + "</p>" +
+      '<ol class="w-steps">' + (WELCOME.steps || []).map((s, i) => '<li style="--c:var(--' + ["album", "track", "live", "album"][i % 4] + ");--on-c:var(--on-" + ["album", "track", "live", "album"][i % 4] + ')"><span class="w-n">' + (i + 1) + "</span><div><h3>" + esc(s.title) + "</h3><p>" + esc(s.text) + "</p></div></li>").join("") + "</ol>" +
+      '<div class="w-actions"><button type="button" class="more w-go" data-to="">' + esc(WELCOME.closeButton || "Start exploring") + '</button><button type="button" class="lbtn w-go" data-to="about-link">' + esc(WELCOME.aboutButton || "Go to About us") + "</button></div></div>";
+    document.body.appendChild(wd);
+    const shut = (to) => { wd.close(); if (to === "about-link") document.getElementById("about").scrollIntoView({ behavior: "smooth" }); };
+    wd.addEventListener("click", (e) => {
+      if (e.target === wd || e.target.closest(".m-close")) return shut();
+      const b = e.target.closest(".w-go"); if (b) shut(b.dataset.to);
+    });
+    // When closed, the guide tucks into a small tab on the left edge that reopens it
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.className = "w-tab";
+    tab.setAttribute("aria-label", "Open the guide");
+    tab.innerHTML = '<span aria-hidden="true">?</span>' + esc(WELCOME.tabLabel || "Guide");
+    document.body.appendChild(tab);
+    const openGuide = () => {
+      if (typeof wd.showModal !== "function") return;
+      wd.showModal(); document.body.classList.add("m-open"); tab.classList.remove("show");
+      wd.querySelector(".w-go").focus({ preventScroll: true });
+      wd.querySelector(".m-inner").scrollTop = 0;
+    };
+    tab.addEventListener("click", openGuide);
+    wd.addEventListener("close", () => { document.body.classList.remove("m-open"); tab.classList.add("show"); });
+    openGuide();
+  }
+
   // See more: a pop-up with the full review, players, listen buttons and References
   const modal = document.createElement("dialog");
   modal.className = "modal";

@@ -144,3 +144,23 @@ body.m-open{overflow:hidden}
 .post .sum{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .post .listen{margin-top:auto;margin-bottom:0;padding-top:4px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}.chip.t-sample{margin-left:0}
+/* Welcome pop-up */
+.welcome{width:min(640px,calc(100vw - 32px))}
+.welcome .m-inner{border-top-color:var(--track)}
+.w-kicker{font:800 13px var(--display);font-stretch:125%;letter-spacing:.06em;text-transform:uppercase;color:var(--live);margin:0 0 6px}
+.welcome h2{font:900 clamp(30px,5vw,46px)/1 var(--display);font-stretch:125%;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 12px}
+.w-intro{margin:0 0 20px;color:var(--mute);font-size:16px}
+.w-steps{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.w-steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border-radius:var(--radius-sm,12px);padding:14px;border-left:5px solid var(--c)}
+.w-n{width:40px;height:40px;border-radius:50%;background:var(--c);color:var(--on-c);display:grid;place-items:center;font:900 18px var(--display)}
+.w-steps h3{font:800 17px/1.2 var(--display);font-stretch:110%;margin:2px 0 4px}
+.w-steps p{margin:0;font-size:14.5px;line-height:1.45}
+.w-actions{display:flex;flex-wrap:wrap;gap:10px}
+.w-actions .lbtn{background:transparent;cursor:pointer;padding:7px 16px}
+.w-tab{position:fixed;left:0;top:50%;z-index:40;transform:translate(-110%,-50%);transition:transform .25s ease;writing-mode:vertical-rl;rotate:180deg;display:flex;align-items:center;gap:8px;padding:14px 9px;border:0;border-radius:0 12px 12px 0;background:var(--track);color:var(--on-track);font:800 13px var(--display);font-stretch:115%;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.w-tab{rotate:none;writing-mode:vertical-lr}
+.w-tab span{writing-mode:horizontal-tb;width:20px;height:20px;border-radius:50%;background:var(--on-track);color:var(--track);display:grid;place-items:center;font:900 13px var(--ui)}
+.w-tab.show{transform:translate(0,-50%)}
+.w-tab:hover{padding-left:13px}
+@media(prefers-reduced-motion:reduce){.w-tab{transition:none}}
+@media(max-width:700px){.w-tab{top:auto;bottom:16px;left:16px;writing-mode:horizontal-tb;border-radius:99px;padding:10px 14px;transform:translateY(160%)}.w-tab.show{transform:none}.w-tab:hover{padding-left:14px}}
