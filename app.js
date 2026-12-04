@@ -1,41 +1,70 @@
 // Loud Nine page logic. You shouldn't need to edit this file: content lives in reviews.js.
 (function () {
   const TYPES = {
-    album: { name: "Album", color: "--album" },
-    track: { name: "Track", color: "--track" },
-    live: { name: "Live performance", color: "--live" }
+    album: { name: "Album", plural: "Albums", color: "--album", on: "--on-album" },
+    track: { name: "Track", plural: "Tracks", color: "--track", on: "--on-track" },
+    live: { name: "Live performance", plural: "Live shows", color: "--live", on: "--on-live" }
   };
-  const COLORS = ["--album", "--track", "--live"];
+  const ORDER = ["album", "track", "live"];
   const esc = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, (m) => "&#" + m.charCodeAt(0) + ";");
+  const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
 
   const reviews = REVIEWS.filter((r) => TYPES[r.type])
     .map((r, i) => ({ ...r, id: i }))
     .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
-  const featured = reviews.find((r) => r.featured) || reviews[0];
 
-  if (SAMPLE) {
+  if (typeof SAMPLE !== "undefined" && SAMPLE) {
     const n = document.createElement("div");
     n.className = "note";
-    n.textContent = "Preview: these are sample reviews. The real reviews are coming soon.";
+    n.textContent = "Preview: these are sample reviews. The real ones are coming soon.";
     document.body.prepend(n);
   }
 
-  // Generated artwork used when a review has no image
+  // Seeded random so the art stays the same on every visit
+  const rng = (seed) => { let s = seed * 48271 + 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
+
+  // Hero art: wobbly neon rings around a soundwave
+  (function hero() {
+    const el = document.getElementById("swirl");
+    if (!el) return;
+    const cols = ["var(--album)", "var(--track)", "var(--live)"];
+    const rnd = rng(3);
+    let g = '<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><rect width="400" height="400" fill="var(--card)"/><g class="spin">';
+    for (let k = 13; k >= 1; k--) {
+      const r = k * 16, pts = [];
+      for (let a = 0; a <= 72; a++) {
+        const t = (a / 72) * Math.PI * 2, w = r + Math.sin(t * 6 + k) * (4 + k * 0.9);
+        pts.push((200 + Math.cos(t) * w).toFixed(1) + "," + (200 + Math.sin(t) * w).toFixed(1));
+      }
+      g += '<polygon points="' + pts.join(" ") + '" fill="' + (k % 4 === 0 ? "var(--card)" : cols[k % 3]) + '"/>';
+    }
+    g += "</g>";
+    for (let j = 0; j < 17; j++) {
+      const h = 10 + rnd() * 60 * Math.sin(((j + 1) / 18) * Math.PI);
+      g += '<rect x="' + (128 + j * 8.6) + '" y="' + (200 - h / 2) + '" width="5" height="' + h + '" rx="2.5" fill="var(--bg)"/>';
+    }
+    el.innerHTML = g + "</svg>";
+  })();
+
+  // Generated cover art used when a review has no image
   function sleeve(r) {
-    const c = "var(" + TYPES[r.type].color + ")", ink = "#17171a", paper = "#f4f1ea";
-    let s = (r.id + 7) * 48271;
-    const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const c = "var(" + TYPES[r.type].color + ")", dark = "#0e0d12", light = "#f6f4ef";
+    const rnd = rng(r.id + 7);
     let g = '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="100" fill="' + c + '"/>';
     if (r.type === "album") {
-      for (let j = 0; j < 5; j++) g += '<circle cx="50" cy="50" r="' + (42 - j * 8) + '" fill="' + (j % 2 ? c : paper) + '" opacity="' + (j % 2 ? 1 : 0.9) + '"/>';
-      g += '<circle cx="50" cy="50" r="4" fill="' + ink + '"/>';
+      for (let k = 6; k >= 1; k--) {
+        const rr = k * 8, pts = [];
+        for (let a = 0; a <= 48; a++) { const t = (a / 48) * Math.PI * 2, w = rr + Math.sin(t * 5 + r.id + k) * 2.2; pts.push((50 + Math.cos(t) * w).toFixed(1) + "," + (50 + Math.sin(t) * w).toFixed(1)); }
+        g += '<polygon points="' + pts.join(" ") + '" fill="' + (k % 2 ? dark : c) + '"/>';
+      }
+      g += '<circle cx="50" cy="50" r="4" fill="' + light + '"/>';
     } else if (r.type === "track") {
-      for (let j = 0; j < 24; j++) {
-        const h = 8 + rnd() * (30 + 30 * Math.sin(j / 3.5));
-        g += '<rect x="' + (4 + j * 3.9) + '" y="' + (50 - h / 2) + '" width="2.4" height="' + h + '" rx="1.2" fill="' + paper + '"/>';
+      for (let j = 0; j < 22; j++) {
+        const h = 6 + rnd() * (26 + 30 * Math.sin((j / 21) * Math.PI));
+        g += '<rect x="' + (6 + j * 4.1) + '" y="' + (50 - h / 2) + '" width="2.6" height="' + h + '" rx="1.3" fill="' + dark + '"/>';
       }
     } else {
-      g += '<g transform="rotate(-8 50 50)"><rect x="14" y="30" width="72" height="40" rx="3" fill="' + paper + '"/><line x1="64" y1="32" x2="64" y2="68" stroke="' + c + '" stroke-width="1.2" stroke-dasharray="2 2"/><rect x="20" y="38" width="36" height="4" fill="' + ink + '"/><rect x="20" y="46" width="26" height="3" fill="' + ink + '" opacity=".5"/><rect x="20" y="58" width="18" height="6" fill="' + c + '"/><text x="75" y="52" font-size="6" font-family="Fraunces,serif" text-anchor="middle" fill="' + ink + '">No.' + (12 + r.id) + "</text></g>";
+      g += '<g transform="rotate(-8 50 50)"><rect x="14" y="30" width="72" height="40" rx="4" fill="' + dark + '"/><line x1="64" y1="33" x2="64" y2="67" stroke="' + c + '" stroke-width="1.2" stroke-dasharray="2 2"/><rect x="20" y="38" width="36" height="4" rx="2" fill="' + c + '"/><rect x="20" y="46" width="26" height="3" rx="1.5" fill="' + light + '" opacity=".6"/><rect x="20" y="58" width="18" height="6" rx="3" fill="' + c + '"/><text x="75" y="52" font-size="6" font-weight="800" font-family="Archivo,sans-serif" text-anchor="middle" fill="' + light + '">No.' + (12 + r.id) + "</text></g>";
     }
     return g + "</svg>";
   }
@@ -46,20 +75,20 @@
       : sleeve(r);
     return '<div class="sleeve">' + pic + "</div>" + (r.image && r.credit ? '<p class="credit">' + esc(r.credit) + "</p>" : "");
   }
-
-  function heading(r) {
-    return r.type === "live" ? esc(r.title) : esc(r.artist) + ", <i>" + esc(r.title) + "</i>";
-  }
-
+  const heading = (r) => (r.type === "live" ? esc(r.title) : esc(r.artist) + " <i>· " + esc(r.title) + "</i>");
   function extras(r) {
     let h = "";
     if (r.album) h += '<p class="from">From the album <i>' + esc(r.album) + "</i></p>";
     if (r.focus && r.focus.length) h += '<div class="focus">' + r.focus.map((x) => "<span>" + esc(x) + "</span>").join("") + "</div>";
     return h;
   }
+  const byline = (r) => "By " + esc(r.writer) + (r.genre ? " · " + esc(r.genre) : "");
 
-  function byline(r) {
-    return "By " + esc(r.writer) + (r.genre ? " · " + esc(r.genre) : "");
+  // References: turn any web address into a link
+  function refs(r) {
+    const list = Array.isArray(r.sources) ? r.sources.filter((x) => String(x).trim()) : [];
+    const items = list.map((s) => "<li>" + esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>') + "</li>").join("");
+    return '<div class="refs"><h5>References</h5>' + (items ? "<ol>" + items + "</ol>" : '<p class="none">No sources listed yet.</p>') + "</div>";
   }
 
   function embedFor(url) {
@@ -70,19 +99,41 @@
       return '<div class="embed"><iframe src="https://open.spotify.com/embed/' + m[1] + "/" + m[2] + '" height="' + h + '" loading="lazy" allow="encrypted-media" title="Spotify player"></iframe></div>';
     }
     m = String(url).match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
-    if (m) {
-      return '<div class="embed" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/' + m[1] + '" style="height:100%" loading="lazy" allowfullscreen title="YouTube video"></iframe></div>';
-    }
+    if (m) return '<div class="embed" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/' + m[1] + '" style="height:100%" loading="lazy" allowfullscreen title="YouTube video"></iframe></div>';
     return '<p><a href="' + esc(url) + '" target="_blank" rel="noopener">Listen</a></p>';
   }
+
+  // Group 2 Wrapped: stats worked out from the reviews
+  (function recap() {
+    const el = document.getElementById("recap");
+    if (!el) return;
+    const count = (k) => reviews.filter((r) => r.type === k).length;
+    const artists = new Set(reviews.filter((r) => r.artist && r.artist !== "Various").map((r) => r.artist.toLowerCase())).size;
+    const g = {};
+    reviews.forEach((r) => { if (r.genre) g[r.genre] = (g[r.genre] || 0) + 1; });
+    const genres = Object.keys(g).length;
+    const top = Object.entries(g).sort((a, b) => b[1] - a[1])[0];
+    const words = reviews.reduce((n, r) => n + String(r.review || "").split(/\s+/).filter(Boolean).length, 0);
+    const max = Math.max(1, ...ORDER.map(count));
+    const ring = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="50" cy="50" r="26" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="50" cy="50" r="8" fill="currentColor"/></svg>';
+    el.innerHTML =
+      '<div class="stat s-album">' + ring + '<span class="k">Reviews written</span><span class="v">' + reviews.length + '</span><span class="sub">by ' + plural(WRITERS.length, "writer", "writers") + "</span></div>" +
+      '<div class="stat s-ink wide"><span class="k">What we reviewed</span><div class="bars">' +
+      ORDER.map((k) => "<div><span>" + TYPES[k].plural + '</span><i style="width:' + Math.max(4, (count(k) / max) * 100) + "%;background:var(" + TYPES[k].color + ')"></i><b>' + count(k) + "</b></div>").join("") +
+      "</div><span></span></div>" +
+      '<div class="stat s-track">' + ring + '<span class="k">Artists covered</span><span class="v">' + artists + '</span><span class="sub">different artists and bands</span></div>' +
+      '<div class="stat s-live wide">' + ring + (top && top[1] > 1 ? '<span class="k">Our most-reviewed genre</span><span class="v small">' + esc(top[0]) + '</span><span class="sub">' + plural(top[1], "review", "reviews") + "</span>" : '<span class="k">Genres we covered</span><span class="v">' + genres + '</span><span class="sub">no two reviews in the same genre</span>') + "</div>" +
+      '<div class="stat s-ink wide"><span class="k">Words we wrote about music</span><span class="v">' + words.toLocaleString() + '</span><span class="sub">about ' + plural(Math.max(1, Math.round(words / 200)), "minute", "minutes") + " of reading</span></div>";
+  })();
 
   // Writers
   let writer = null, type = "all";
   const crew = document.getElementById("crew");
-  crew.innerHTML = WRITERS.map((n, i) =>
-    '<button type="button" class="mem" data-w="' + esc(n) + '" aria-pressed="false"><span class="av" style="background:var(' + COLORS[i % 3] + ')">' + esc(n.charAt(0)) + "</span><span><b>" + esc(n) + "</b><small>" +
-    (function (c) { return c === 1 ? "1 review" : c + " reviews"; })(reviews.filter((r) => r.writer === n).length) + "</small></span></button>"
-  ).join("");
+  const avColors = ["album", "track", "live"];
+  crew.innerHTML = WRITERS.map((n, i) => {
+    const k = avColors[i % 3], c = reviews.filter((r) => r.writer === n).length;
+    return '<button type="button" class="mem" data-w="' + esc(n) + '" aria-pressed="false"><span class="av t-' + k + '">' + esc(n.charAt(0)) + "</span><span><b>" + esc(n) + "</b><small>" + plural(c, "review", "reviews") + "</small></span></button>";
+  }).join("");
   crew.addEventListener("click", (e) => {
     const b = e.target.closest(".mem");
     if (!b) return;
@@ -91,23 +142,16 @@
     document.getElementById("posts").scrollIntoView();
   });
 
-  // Featured
-  if (featured) {
-    document.getElementById("feat").innerHTML =
-      "<div>" + art(featured) + '</div><div><div class="kick"><span class="chip t-' + featured.type + '">' + TYPES[featured.type].name + "</span>Review of the week</div><h3>" + heading(featured) + "</h3>" + extras(featured) +
-      '<p class="dek">' + esc(featured.summary) + '</p><div class="by" style="margin-bottom:16px">' + byline(featured) + '</div><button class="more" type="button" data-id="' + featured.id + '">See more</button></div>';
-  }
-
   // List and filters
   const fl = document.getElementById("filters"), list = document.getElementById("list"), status = document.getElementById("status");
   function draw() {
-    fl.innerHTML = [["all", "All", ""]].concat(Object.entries(TYPES).map(([k, o]) => [k, o.name, o.color]))
+    fl.innerHTML = [["all", "All", ""]].concat(ORDER.map((k) => [k, TYPES[k].name, TYPES[k].color]))
       .map(([k, n, c]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (k === type) + '">' + (c ? '<i style="background:var(' + c + ')"></i>' : "") + n + "</button>").join("");
     crew.querySelectorAll(".mem").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.w === writer)));
-    const rows = reviews.filter((r) => (writer || type !== "all" || r !== featured) && (type === "all" || r.type === type) && (!writer || r.writer === writer));
+    const rows = reviews.filter((r) => (type === "all" || r.type === type) && (!writer || r.writer === writer));
     status.innerHTML = writer ? "Showing reviews by " + esc(writer) + '<button type="button" id="clear">Show everyone</button>' : "";
     list.innerHTML = rows.length
-      ? rows.map((r) => '<article class="post" style="--c:var(' + TYPES[r.type].color + ')">' + art(r) + '<span class="chip t-' + r.type + '">' + TYPES[r.type].name + "</span><h4>" + heading(r) + "</h4>" + extras(r) +
+      ? rows.map((r) => '<article class="post" style="--c:var(' + TYPES[r.type].color + ");--on-c:var(" + TYPES[r.type].on + ')">' + art(r) + '<span class="chip t-' + r.type + '">' + TYPES[r.type].name + "</span><h4>" + heading(r) + "</h4>" + extras(r) +
           '<p class="by">' + byline(r) + '</p><p class="sum">' + esc(r.summary) + '</p><button class="more" type="button" data-id="' + r.id + '">See more</button></article>').join("")
       : '<p class="empty">No reviews here yet.</p>';
   }
@@ -119,7 +163,7 @@
     if (e.target.id === "clear") { writer = null; draw(); }
   });
 
-  // See more / See less
+  // See more / See less (the full review, the player, then References)
   document.addEventListener("click", (e) => {
     const b = e.target.closest(".more");
     if (!b) return;
@@ -128,7 +172,7 @@
       const r = reviews.find((x) => String(x.id) === b.dataset.id);
       box = document.createElement("div");
       box.className = "full";
-      box.innerHTML = String(r.review || "").split(/\n\s*\n/).map((p) => "<p>" + esc(p.trim()) + "</p>").join("") + embedFor(r.listen);
+      box.innerHTML = String(r.review || "").split(/\n\s*\n/).map((p) => "<p>" + esc(p.trim()) + "</p>").join("") + embedFor(r.listen) + refs(r);
       b.after(box);
       b.textContent = "See less";
       return;

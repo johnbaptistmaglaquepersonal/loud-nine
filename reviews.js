@@ -18,12 +18,18 @@
     image     (optional) a cover or photo URL, or a file in the images folder like "images/my-cover.jpg"
     credit    (optional) caption for the image, e.g. "Album cover: XYZ Records"
     listen    (optional) a Spotify or YouTube link; it becomes a player inside "See more"
-    featured  (optional) true puts this review in the big "Review of the week" spot
+    sources   the references you used, one per line in the list, e.g.
+              ["Smith, J. (2026). Title of article. Website. https://example.com"]
+              They show in a "References" list at the end of the review.
 
   When the real reviews are in, change SAMPLE to false to remove the "sample" banner.
 */
 
 const SAMPLE = true;
+
+// Shows the "Edit design" button so visitors can try their own colors, fonts and layout.
+// Their changes only affect their own browser. Set to false to hide the button.
+const DESIGN_EDITOR = true;
 
 const WRITERS = [
   "Miguel Yu",
@@ -45,7 +51,10 @@ const REVIEWS = [
     title: "Low Tide Radio",
     genre: "Dream pop",
     date: "2026-12-05",
-    featured: true,
+    sources: [
+      "Sample source: Glass Harbor. (2026). Low Tide Radio [Album]. Example Records.",
+      "Sample source: Doe, A. (2026, March 3). Glass Harbor talk about Low Tide Radio. Example Music Magazine. https://example.com/glass-harbor"
+    ],
     summary: "A foggy, patient record that is best heard on a late bus ride home.",
     review: `The synths sit far back in the mix, so every song sounds like it is coming from a radio in the next room.
 
@@ -59,6 +68,7 @@ The middle stretch drags a little, but the closing track is the best thing the b
     album: "Brick by Brick",
     genre: "Hip-hop",
     date: "2026-12-04",
+    sources: ["Sample source: replace with the real reference, e.g. Artist. (Year). Title [Album/Track]. Label. URL"],
     summary: "A hook you will hum all week, held back by a beat that plays it safe.",
     review: `Ortiz raps like he has something to prove, and the second verse is one of the best of the month. The production never takes a risk, though, so the track feels shorter than it is.`
   },
@@ -70,6 +80,7 @@ The middle stretch drags a little, but the closing track is the best thing the b
     genre: "Folk",
     date: "2026-12-04",
     focus: ["Vocals", "Harmonies", "Sound mix"],
+    sources: ["Sample source: replace with the real reference, e.g. Artist. (Year). Title [Album/Track]. Label. URL"],
     summary: "Three voices, one microphone, and harmonies tighter than on the record.",
     review: `The vocal blend was the star: they gathered around a single mic and still kept every part clear.
 
@@ -83,6 +94,7 @@ The guitar was slightly buried in the first few songs until the mix was fixed, a
     album: "Soft Machines",
     genre: "Electronic",
     date: "2026-12-03",
+    sources: ["Sample source: replace with the real reference, e.g. Artist. (Year). Title [Album/Track]. Label. URL"],
     summary: "A soft, looping track that works in the background and still rewards close listening.",
     review: `The beat barely changes, but small details keep arriving: a vocal chop here, a new synth layer there. It is the clearest highlight of Soft Machines.`
   },
@@ -93,6 +105,7 @@ The guitar was slightly buried in the first few songs until the mix was fixed, a
     title: "Rust & Honey",
     genre: "Soul",
     date: "2026-12-03",
+    sources: ["Sample source: replace with the real reference, e.g. Artist. (Year). Title [Album/Track]. Label. URL"],
     summary: "Warm horns and slow grooves. A Sunday-morning record with a few real surprises.",
     review: `June Avenue keep things simple and let the band breathe. The surprise is the string arrangement on the last two songs, which turns a nice record into a memorable one.`
   },
@@ -104,6 +117,7 @@ The guitar was slightly buried in the first few songs until the mix was fixed, a
     album: "Pale Arcade II",
     genre: "Shoegaze",
     date: "2026-12-02",
+    sources: ["Sample source: replace with the real reference, e.g. Artist. (Year). Title [Album/Track]. Label. URL"],
     summary: "Six minutes of noise that slowly turn into the prettiest melody of the year.",
     review: `It starts as a wall of fuzz and slowly reveals a melody buried underneath. Play it loud, on headphones, start to finish.`
   },
@@ -115,6 +129,7 @@ The guitar was slightly buried in the first few songs until the mix was fixed, a
     genre: "Rock / pop",
     date: "2026-12-01",
     focus: ["Tightness", "Stage presence", "Dynamics"],
+    sources: ["Sample source: replace with the real reference, e.g. Artist. (Year). Title [Album/Track]. Label. URL"],
     summary: "Five student bands in one gym, and a closing act that played like a real unit.",
     review: `The first two bands rushed their tempos from nerves. Window Seat closed the night locked in with the drummer, used real quiet-loud dynamics, and made the long wait worth it.`
   }
