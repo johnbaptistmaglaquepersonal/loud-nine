@@ -20,6 +20,8 @@
     credit    (optional) caption for the image, e.g. "Album cover: XYZ Records"
               To put a picture inside the review itself, add a paragraph like
               [image: images/photo.jpg | Caption] where it should appear.
+    footnotes (optional) list of footnotes; mark each spot in the review with [^1], [^2] ...
+              A paragraph starting with "### " becomes a small heading (e.g. a track name).
     spotify   (optional) the Spotify link for the album/track/performance (open.spotify.com/...)
     youtube   (optional) the YouTube link (youtube.com/watch?v=... or youtu.be/...)
               Each link shows as a button on the card and a player in the "See more" pop-up.
@@ -193,6 +195,86 @@ Winter plays the piano expertly and allows its sound to fill the spaces where ot
 In a sense, Live at Carnegie Hall shows Cameron Winter having his cake and eating it too. When Bob Dylan went electric in the 60s, he was met with ridicule from the folk scene. We live in a time where a young rockstar, having skyrocketed into fame so quickly, can turn to folk and be met with prestige. Live at Carnegie Hall does not answer to Winter's alleged generational talent. It shows how Winter brings his rockstar attitude into the solemnity and realness of the folk ballad.`
   },
   {
+    type: "album",
+    writer: "Nikki Angchua",
+    artist: "TWICE",
+    title: "Formula of Love: O+T=<3",
+    headline: "Review of TWICE - Formula of Love: O+T=<3",
+    genre: "K-pop",
+    date: "2026-12-04",
+    spotify: "https://open.spotify.com/album/5052Ip89wdW8EGdpjEpNeq",
+    youtube: "https://www.youtube.com/playlist?list=OLAK5uy_mW7fzKBaEEbLHmQwAqTA76SOcqAgOZPjk",
+    image: "images/twice-formula-of-love-cover.jpg",
+    credit: "Formula of Love: O+T=<3 album cover. © 2021 JYP Entertainment.",
+    footnotes: ["Jung-Joo, L. (2026, May 26). Twice wins best female K-pop artist at AMAs - The Korea Herald. The Korea Herald. https://www.koreaherald.com/article/10756191"],
+    summary: "A track-by-track look at all 16 songs on TWICE's funk and disco-inspired third album, and how well each one works.",
+    review: `TWICE is a nine-member South Korean girl group that debuted on October 20, 2015, and has earned multiple Korean award-show wins, including multiple Daesangs (Grand Prizes) and a historic win as the first K-pop girl group to take home Best Female K-Pop Artist at the American Music Awards in 2026[^1]. TWICE has transitioned away from their original cute and youthful concept towards a more mature, yet still energetic one. They are not by any means a rookie in the Korean pop scene when they released their album, Formula of Love: O+T=<3, their third studio album since debut in 2021. It focuses on the funky and groovy side of music, but still reflects the K-pop culture of never sticking too closely to one genre, offering some variety of song genres and styles with a total of 16 tracks on the album.
+
+### 1. SCIENTIST
+
+The main track on the album that they promoted during its release that reminisces the group’s cute and youthful roots, following a theme of a mature crush, as the song is a blend of deep house and dance-pop with 80s synth beats, that give it a bit of a cutesy vibe with a funky beat. However, it seamlessly blends the low-pitched, almost spoken, verses, to the pre-chorus build-up, to the funky bops of the chorus, to the raps, and back to the bridge and final chorus, with relaxed, deep-toned vocals that focus on blends and highlighting each member in their parts. The song doesn’t have drastic highs and lows, which makes it very mellow and allows more focus on the dance performance itself, however, it affects the song’s potential as a funky dance-pop song, making it seem flat without the accompanying choreography, but it is still a catchy song that you would play as a “pick-me-up” with its upbeat funk.
+
+### 2. MOONLIGHT
+
+Moonlight is an groovy disco-pop song, that focuses on the '80s nostalgia, tropical disco vibes, marimba leads, and percussion, perfect as a tropical summer song that plays during the evening. It features a low vocal tone that builds into the catchy chorus, but avoids building up too much as the song focuses on consistency, setting a scene like a song you would play as background music in a movie. It’s a nice song, but it’s also not a song I would put on loop for a week.
+
+### 3. ICON
+
+Icon is an all english dance-pop song that features synth-pop track that deviates from the funk, with reggae-pop that focuses on themes of confidence, empowerment, and being yourself. The song focuses more on the beats using rap and spoken lyrics, that builds to the full confidence anthem of the chorus that really encapsulates the “iconic” vibe they were going for. The instrumentals are relatively simple and focuses on the “head-bop” factor, mostly there for supporting the beats of the song, which makes it translate well to a dance-song, as performed in their concerts.
+
+### 4. CRUEL
+
+Written by Dahyun, one of the TWICE members, is a dance-pop track with strong disco-pop and '80s-inspired sound elements. It features seamless melodies, and builds up into an “anti-drop,” where it uses a minimalist, subverted chorus to surprise the audience that focuses on the bass and beat, which adds to the grooviness of the song. The vocals of this song tend to go high, with the members using falsettos, but are supported by the violin melodies in the background, making it fit well with the sleekness of the instrumental and bass.
+
+### 5. REAL YOU
+
+REAL YOU, written by TWICE member Jihyo, took the funky-groove of the album to the max, focusing on disco-pop, providing an upbeat song that would take you straight to the dance floor. While the majority of the song is high-energy and groovy, there is a small break in the bridge that almost seems like a space of reflection, mirroring the theme of showing your true self, but also serves as a build up for the final chorus to break the repetitiveness of the song.
+
+### 6. F.I.L.A (Fall In Love Again)
+
+F.I.L.A. features more synth, and groovy basslines to build that funk instrumental. It’s a song that really encapsulates disco-pop, with the handclaps and dance beats. The vocals balancing between soft vocals in the verses, deep rap tones, and powerful vocals in the chorus.
+
+### 7. LAST WALTZ
+
+LAST WALTZ takes inspiration from the famous Tchaikovsky's "Waltz of the Flowers" and blends it with the genres of latin pop, trap, and hip-hop. The track takes advantage of the emotional aspect of anger and breaking free, giving the sense of a relationship ending, and the singer being done with the other person. It provides some dynamics, using soft vocals and raps, to break up the powerful vocals, though this breaks up the flow and sometimes the changes feel abrupt, it really brings in a nice storytelling and emphasizes the anger and emotions.
+
+### 8. ESPRESSO
+
+ESPRESSO is a very cool and sleek song that blends R&B and hip-hop with disco-pop. The variety of the low whisper vocals and building funky beats, really makes the high and powerful vocals shine. It’s a song that excludes confidence, while being classy and mature.
+
+### 9. REWIND (알고 싶지 않아)
+
+REWIND is a R&B ballad with lo-fi that provides an emotional performance about moving on from a breakup. The calm vocals, paired with the swing rhythm really sells the feeling of regret, but not being able to do anything about it. The song rarely deviates, except for the key change in the final chorus, which does wonders in showing frustration, then moving back to the original key to show acceptance as the singer is calming down.
+
+### 10. CACTUS (선인장)
+
+CACTUS is written and composed by TWICE member Jihyo, a ballad with pop-rock elements, thus the vocals being the focus of this song. The calmer and softer vocals of the verses do well in building up to the stronger vocals of the chorus, emphasized by the soft-rock instrumental. The theme of the song asking for help (“save me”), and companionship is nicely paired with the vocal melodies of the members, which elevate the meaning conveyed.
+
+### 11. PUSH & PULL (Jihyo, Sana, Dahyun)
+
+Returning to the funk and groove of the album, PUSH & PULL is a unit song featuring 3 of the members that blends city pop, dance-pop, and disco-pop. The song encapsulates the playfulness of the lyrics, with trumpets and vocals sung in a teasing tone. Although the song does well in highlighting each of the 3 members, it might also translate to being a bit disconnected from each parts, especially in the raps. However, it also adds more dynamic to the song, and doesn’t interrupt the party-ready vibe of the song.
+
+### 12. HELLO (Nayeon, Momo, Chaeyoung)
+
+HELLO is the second 3 member unit track in the album, blending dance pop and hip-pop. It’s rap heavy and relies heavily on the delivery of the vocals to hit, which the members did do well in, but it’s lacking in variety in the rap parts, and the key stays relatively the same. However, the use of vocals in the pre-chorus as a build-up does nicely as a break.
+
+### 13. 1, 3, 2 (Jeongyeon, Mina, Tzuyu)
+
+1, 3, 2 is the last unit track in the album that leans towards reggae-pop, with some funk undertones. The track comes off as mature, with strong and catchy vocals and harmonies that brings out emotions of regret. Out of all the songs in the album, this track has the most uniqueness, while still staying true to the funk-grove theme of the album.
+
+### 14. CANDY
+
+CANDY is a pop, and disco-pop blend that uses an upbeat tempo with a catchy hook. The background provides an acoustic, raw feel, yet blends well with the funky base, that supports the dreamy vocals that emphasize the romance aspect of the lyrics.
+
+### 15. The Feels
+
+The Feels is an all-english, disco-pop and dance-pop that feels vibrant and colourful, using bubbly, high energy instrumentals that pull you in with catchy lyrics. The song uses strong vocals, using harmonies and adlibs for build-ups towards the chorus, which encapsulating the excitement of a teenage crush.
+
+### 16. SCIENTIST (R3HAB Remix) (TWICE, R3HAB)
+
+The final track in the album is a remix of the title track, SCIENTIST, that brings a stronger house-pop genre to the song. Unfortunately, the fast beats of the remix with the slow vocals sometimes seem like it’s clashing with each other, however, in the parts where there are no vocals, the instrumental does well in encapsulating the funk and groove of the track with the trumpets, and the final chorus had a very nice build-up where the vocals and the instrumentals worked well together.`
+  },
+  {
     sample: true,
     type: "album",
     writer: "Miguel Yu",
@@ -248,18 +330,5 @@ The guitar was slightly buried in the first few songs until the mix was fixed, a
     sources: ["Sample source: replace with the real reference, e.g. Artist. (Year). Title [Album/Track]. Label. URL"],
     summary: "Warm horns and slow grooves. A Sunday-morning record with a few real surprises.",
     review: `June Avenue keep things simple and let the band breathe. The surprise is the string arrangement on the last two songs, which turns a nice record into a memorable one.`
-  },
-  {
-    sample: true,
-    type: "track",
-    writer: "Nikki Angchua",
-    artist: "Pale Arcade",
-    title: "Static Bloom",
-    album: "Pale Arcade II",
-    genre: "Shoegaze",
-    date: "2026-12-02",
-    sources: ["Sample source: replace with the real reference, e.g. Artist. (Year). Title [Album/Track]. Label. URL"],
-    summary: "Six minutes of noise that slowly turn into the prettiest melody of the year.",
-    review: `It starts as a wall of fuzz and slowly reveals a melody buried underneath. Play it loud, on headphones, start to finish.`
   },
 ];

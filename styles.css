@@ -164,3 +164,6 @@ body.m-open{overflow:hidden}
 .w-tab:hover{padding-left:13px}
 @media(prefers-reduced-motion:reduce){.w-tab{transition:none}}
 @media(max-width:700px){.w-tab{top:auto;bottom:16px;left:16px;writing-mode:horizontal-tb;border-radius:99px;padding:10px 14px;transform:translateY(160%)}.w-tab.show{transform:none}.w-tab:hover{padding-left:14px}}
+.m-sub{font:800 19px/1.2 var(--display);font-stretch:110%;margin:26px 0 8px}
+.m-body sup.fn a{color:var(--c,var(--live));text-decoration:none;font-weight:700;padding:0 1px}
+.refs.foot{margin-bottom:0}

@@ -102,9 +102,12 @@
 
   // References: turn any web address into a link
   function refs(r) {
+    const notes = Array.isArray(r.footnotes) ? r.footnotes.filter((x) => String(x).trim()) : [];
+    const foot = notes.length ? '<div class="refs foot"><h5>Footnotes</h5><ol>' + notes.map((s, i) => '<li id="fn' + (i + 1) + '">' + esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>') + "</li>").join("") + "</ol></div>" : "";
     const list = Array.isArray(r.sources) ? r.sources.filter((x) => String(x).trim()) : [];
+    if (!list.length && foot) return foot;
     const items = list.map((s) => "<li>" + esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>') + "</li>").join("");
-    return '<div class="refs"><h5>References</h5>' + (items ? "<ol>" + items + "</ol>" : '<p class="none">No sources listed yet.</p>') + "</div>";
+    return foot + '<div class="refs"><h5>References</h5>' + (items ? "<ol>" + items + "</ol>" : '<p class="none">No sources listed yet.</p>') + "</div>";
   }
 
   function embedFor(url) {
@@ -260,7 +263,9 @@
   function para(p) {
     const m = p.trim().match(/^\[image:\s*([^|\]]+?)\s*(?:\|\s*([^\]]*?)\s*)?\]$/);
     if (m) return '<figure class="m-fig"><img src="' + esc(m[1]) + '" alt="' + esc(m[2] || "") + '" loading="lazy">' + (m[2] ? "<figcaption>" + esc(m[2]) + "</figcaption>" : "") + "</figure>";
-    return "<p>" + esc(p.trim()) + "</p>";
+    const sup = (h) => h.replace(/\[\^(\d+)\]/g, '<sup class="fn"><a href="#fn$1">$1</a></sup>');
+    if (/^###\s/.test(p.trim())) return '<h4 class="m-sub">' + sup(esc(p.trim().slice(4))) + "</h4>";
+    return "<p>" + sup(esc(p.trim())) + "</p>";
   }
   function openReview(r, from) {
     opener = from || null;
