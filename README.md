@@ -4,7 +4,7 @@ A music review blog for IDS 121.15i, Basic Music Research and Criticism (final g
 
 It's a plain static website: no build step and nothing to install.
 
-- `reviews.js`: **all the reviews, their references, and the writer names are in this file.** To add a review, copy a block, paste it and edit it. The instructions are at the top of the file.
+- `reviews.js`: **all the reviews, their references, the writer names, and the About us text (ABOUT, including a short bio per writer) are in this file.** To add a review, copy a block, paste it and edit it. The instructions are at the top of the file.
 - `images/`: put cover art or concert photos here if you want to use your own.
 - `index.html`, `styles.css`, `app.js`: the page layout, the look, and the behavior.
 - `editor.js`, `editor.css`: the **Edit design** panel. Visitors can try out presets (including the original zine look), colors, fonts, layout, section order and wording. Their changes are saved only in their own browser. **Copy share link** creates a link that shows the same design to anyone who opens it, which makes it easy for the group to compare looks. To hide the button, set `DESIGN_EDITOR = false` in `reviews.js`.

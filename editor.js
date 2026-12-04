@@ -153,7 +153,7 @@
       "<div class='de-sec'><h4>Sections</h4><ul class='de-list'>" +
       order.map((id, i) => { const s = sections.find((x) => x.dataset.sid === id); return "<li><input type='checkbox' data-show='" + id + "'" + (state.hidden.includes(id) ? "" : " checked") + " aria-label='Show " + s.dataset.section + "'><span>" + s.dataset.section + "</span><button type='button' data-move='" + i + ",-1'" + (i === 0 ? " disabled" : "") + " aria-label='Move up'>↑</button><button type='button' data-move='" + i + ",1'" + (i === order.length - 1 ? " disabled" : "") + " aria-label='Move down'>↓</button></li>"; }).join("") +
       "</ul></div>" +
-      "<div class='de-sec'><h4>Text</h4><label class='de-toggle'><input type='checkbox' data-act='edittext'" + (document.body.classList.contains("de-editing") ? " checked" : "") + ">Edit words on the page</label><p class='de-hint'>Turn this on, then click the outlined headings and paragraphs to retype them.</p></div>" +
+      "<div class='de-sec'><h4>Text</h4><label class='de-toggle'><input type='checkbox' data-act='edittext'" + (document.body.classList.contains("de-editing") ? " checked" : "") + ">Edit words on the page</label><p class='de-hint'>Turn this on, then click any outlined text to retype it, including each writer's bio in About us. Edits only show in your browser.</p><button type='button' class='de-copy' data-act='copyabout'>Copy About us text</button><p class='de-hint'>Paste it over the ABOUT section in reviews.js (or send it to whoever updates the site) to make your About us edits permanent for everyone.</p><div id='de-about'></div></div>" +
       "</div>" +
       "<div class='de-foot'><button type='button' data-act='undo'" + (history_.length ? "" : " disabled") + ">Undo</button><button type='button' data-act='reset'>Reset to original</button>" +
       "<button type='button' class='de-share' data-act='share'>Copy share link</button><p class='de-msg' id='de-msg' aria-live='polite'></p></div>";
@@ -179,6 +179,7 @@
     if (act === "undo" && history_.length) { state = history_.pop(); apply(state); store(state); render(); }
     if (act === "reset") change((s) => { Object.assign(s, clone(DEFAULT)); });
     if (act === "share") share();
+    if (act === "copyabout") copyAbout();
   });
 
   panel.addEventListener("input", (e) => {
@@ -205,6 +206,31 @@
     el.addEventListener("blur", () => { if (el._before && JSON.stringify(el._before.copy) !== JSON.stringify(state.copy)) { history_.push(el._before); render(); } });
     el.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); el.blur(); } });
   });
+
+  function aboutCode() {
+    const txt = (sel) => { const el = document.querySelector(sel); return el ? el.textContent.trim() : ""; };
+    const q = (v) => JSON.stringify(v);
+    const paras = Array.from(document.querySelectorAll("#introText [data-edit]")).map((p) => p.textContent.trim());
+    const bios = Array.from(document.querySelectorAll("#crew .bio")).map((b) => "    " + q(b.dataset.edit.slice(4)) + ": " + q(b.textContent.trim()));
+    return "const ABOUT = {\n" +
+      "  tagline: " + q(txt('[data-edit="tagline"]')) + ",\n" +
+      "  title: " + q(txt('[data-edit="introTitle"]')) + ",\n" +
+      "  text: [\n" + paras.map((p) => "    " + q(p)).join(",\n") + "\n  ],\n" +
+      "  writersTitle: " + q(txt('[data-edit="writersTitle"]')) + ",\n" +
+      "  bios: {\n" + bios.join(",\n") + "\n  }\n};\n";
+  }
+  function copyAbout() {
+    const out = document.getElementById("de-about");
+    const code = aboutCode();
+    out.innerHTML = "<textarea class='de-out' readonly aria-label='About us text for reviews.js'></textarea><p class='de-hint' id='de-about-msg'></p>";
+    const ta = out.querySelector("textarea");
+    ta.value = code;
+    ta.select();
+    const msg = document.getElementById("de-about-msg");
+    if (navigator.clipboard && location.protocol.startsWith("http")) {
+      navigator.clipboard.writeText(code).then(() => { msg.textContent = "Copied. Paste it into reviews.js in place of the old ABOUT section."; }, () => { msg.textContent = "Select all of the text above and copy it."; });
+    } else msg.textContent = "Select all of the text above and copy it.";
+  }
 
   function share() {
     const code = btoa(unescape(encodeURIComponent(JSON.stringify(state)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");

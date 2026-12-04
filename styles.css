@@ -44,6 +44,10 @@ nav a:hover{background:var(--ink);color:var(--bg)}
 .mem[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:900 18px var(--display)}
 .mem b{display:block;font:700 15px/1.25 var(--ui)}.mem small{opacity:.7;font-size:13px}
+.mem .bio{display:block;font-size:13.5px;line-height:1.35;margin:2px 0}
+.mem .bio:empty{display:none}
+.mem small{display:block}
+.mem:focus-visible{outline:3px solid var(--live);outline-offset:2px}
 .chip{font:700 12.5px var(--ui);padding:4px 10px;border-radius:99px;white-space:nowrap;display:inline-block}
 .t-album{background:var(--album);color:var(--on-album)}.t-track{background:var(--track);color:var(--on-track)}.t-live{background:var(--live);color:var(--on-live)}
 

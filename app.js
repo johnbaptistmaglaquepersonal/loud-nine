@@ -126,20 +126,43 @@
       '<div class="stat s-ink wide"><span class="k">Words we wrote about music</span><span class="v">' + words.toLocaleString() + '</span><span class="sub">about ' + plural(Math.max(1, Math.round(words / 200)), "minute", "minutes") + " of reading</span></div>";
   })();
 
+  // About us (text comes from ABOUT in reviews.js)
+  const about = typeof ABOUT !== "undefined" && ABOUT ? ABOUT : {};
+  const setText = (sel, t) => { const el = document.querySelector(sel); if (el && t != null) el.textContent = t; };
+  setText('[data-edit="tagline"]', about.tagline || "");
+  setText('[data-edit="introTitle"]', about.title || "About us");
+  setText('[data-edit="writersTitle"]', about.writersTitle || "The writers");
+  const introBox = document.getElementById("introText");
+  if (introBox) {
+    introBox.innerHTML = (Array.isArray(about.text) ? about.text : []).map((_, i) => '<p data-edit="introText' + i + '"></p>').join("");
+    introBox.querySelectorAll("p").forEach((p, i) => { p.textContent = about.text[i]; });
+  }
+  const bios = about.bios || {};
+
   // Writers
   let writer = null, type = "all";
   const crew = document.getElementById("crew");
   const avColors = ["album", "track", "live"];
   crew.innerHTML = WRITERS.map((n, i) => {
     const k = avColors[i % 3], c = reviews.filter((r) => r.writer === n).length;
-    return '<button type="button" class="mem" data-w="' + esc(n) + '" aria-pressed="false"><span class="av t-' + k + '">' + esc(n.charAt(0)) + "</span><span><b>" + esc(n) + "</b><small>" + plural(c, "review", "reviews") + "</small></span></button>";
+    return '<div class="mem" role="button" tabindex="0" data-w="' + esc(n) + '" aria-pressed="false"><span class="av t-' + k + '">' + esc(n.charAt(0)) + "</span><span><b>" + esc(n) +
+      '</b><span class="bio" data-edit="bio:' + esc(n) + '"></span><small>' + plural(c, "review", "reviews") + "</small></span></div>";
   }).join("");
-  crew.addEventListener("click", (e) => {
-    const b = e.target.closest(".mem");
-    if (!b) return;
+  crew.querySelectorAll(".bio").forEach((el) => { el.textContent = bios[el.dataset.edit.slice(4)] || ""; });
+  function pickWriter(b) {
     writer = writer === b.dataset.w ? null : b.dataset.w;
     draw();
     document.getElementById("posts").scrollIntoView();
+  }
+  crew.addEventListener("click", (e) => {
+    if (document.body.classList.contains("de-editing")) return; // typing a bio, not filtering
+    const b = e.target.closest(".mem");
+    if (b) pickWriter(b);
+  });
+  crew.addEventListener("keydown", (e) => {
+    if (document.body.classList.contains("de-editing") || (e.key !== "Enter" && e.key !== " ")) return;
+    const b = e.target.closest(".mem");
+    if (b && e.target === b) { e.preventDefault(); pickWriter(b); }
   });
 
   // List and filters

@@ -43,6 +43,35 @@ const WRITERS = [
   "John Baptist Maglaque"
 ];
 
+/*
+  ABOUT US
+  ========
+  The text at the top of the page. Change anything inside the quotes.
+  bios: a short line about each writer (leave "" to show nothing).
+  Tip: you can also retype this on the site with Edit design > "Edit words on the page",
+  then press "Copy About us text" and paste the result here to make it permanent.
+*/
+const ABOUT = {
+  tagline: "Our music reviews for the semester, all in one place.",
+  title: "Hi, we're Group 2",
+  text: [
+    "Loud Nine is where the nine of us put the music reviews we wrote for class. Each of us reviewed one album, one live performance, and two songs from two different albums. We all listen to pretty different stuff, so expect a bit of everything.",
+    "We didn't give ratings. We just wrote about what we heard and what we thought of it. The color tells you what kind of review it is, and you can tap a name to see just that person's reviews."
+  ],
+  writersTitle: "The writers",
+  bios: {
+    "Miguel Yu": "",
+    "Althea Yap": "",
+    "Jillian Lee": "",
+    "Kacey Dela Rosa": "",
+    "Keziah Marie Circulado": "",
+    "Nikki Angchua": "",
+    "Sophia King": "",
+    "Yana Duterte": "",
+    "John Baptist Maglaque": ""
+  }
+};
+
 const REVIEWS = [
   {
     type: "album",

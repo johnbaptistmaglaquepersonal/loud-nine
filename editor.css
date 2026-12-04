@@ -40,3 +40,8 @@ body.de-editing [data-edit]{outline:2px dashed #2f5bea;outline-offset:3px;cursor
 body.de-editing [data-edit]:focus{outline-style:solid}
 [data-hidden-section]{display:none}
 @media(max-width:600px){.de-panel{top:auto;height:72vh;width:100vw;border-radius:16px 16px 0 0}}
+body.de-editing .mem .bio:empty{display:block;min-width:6em}
+body.de-editing .mem .bio:empty::before{content:"Add a short bio";opacity:.55}
+body.de-editing .mem{cursor:default}
+.de-sec .de-copy{margin-top:10px;width:100%;font:600 13px system-ui,sans-serif;border:1px solid #ddd;background:#fff;border-radius:8px;padding:9px;cursor:pointer;color:#17171a}
+.de-out{width:100%;height:150px;margin-top:8px;font:12px/1.4 ui-monospace,monospace;border:1px solid #ddd;border-radius:8px;padding:8px;color:#17171a;background:#fafafa}
