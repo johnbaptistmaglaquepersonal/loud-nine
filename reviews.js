@@ -1,0 +1,121 @@
+/*
+  LOUD NINE: ALL THE CONTENT LIVES IN THIS FILE
+  =============================================
+  To add a review, copy one of the { ... } blocks below, paste it into the list,
+  and change the text. Keep the quotes "like this" and the comma after each block.
+
+  Fields:
+    type      "album", "track" or "live"
+    writer    the writer's name, spelled exactly as in WRITERS below
+    artist    the artist or band
+    title     album title, track title, or the name of the show/event
+    album     (tracks only) the album the track is from
+    genre     a short genre label
+    date      when it was posted, like "2026-12-05" (newest shows first)
+    focus     (live only, optional) what the review listened for, e.g. ["Vocals", "Sound mix"]
+    summary   one or two sentences shown on the homepage
+    review    the full review. Separate paragraphs with a blank line inside the backticks.
+    image     (optional) a cover or photo URL, or a file in the images folder like "images/my-cover.jpg"
+    credit    (optional) caption for the image, e.g. "Album cover: XYZ Records"
+    listen    (optional) a Spotify or YouTube link; it becomes a player inside "See more"
+    featured  (optional) true puts this review in the big "Review of the week" spot
+
+  When the real reviews are in, change SAMPLE to false to remove the "sample" banner.
+*/
+
+const SAMPLE = true;
+
+const WRITERS = [
+  "Miguel Yu",
+  "Althea Yap",
+  "Jillian Lee",
+  "Kacey Dela Rosa",
+  "Keziah Marie Circulado",
+  "Nikki Angchua",
+  "Sophia King",
+  "Yana Duterte",
+  "John Baptist Maglaque"
+];
+
+const REVIEWS = [
+  {
+    type: "album",
+    writer: "Miguel Yu",
+    artist: "Glass Harbor",
+    title: "Low Tide Radio",
+    genre: "Dream pop",
+    date: "2026-12-05",
+    featured: true,
+    summary: "A foggy, patient record that is best heard on a late bus ride home.",
+    review: `The synths sit far back in the mix, so every song sounds like it is coming from a radio in the next room.
+
+The middle stretch drags a little, but the closing track is the best thing the band has made.`
+  },
+  {
+    type: "track",
+    writer: "Althea Yap",
+    artist: "Ves Ortiz",
+    title: "Concrete Garden",
+    album: "Brick by Brick",
+    genre: "Hip-hop",
+    date: "2026-12-04",
+    summary: "A hook you will hum all week, held back by a beat that plays it safe.",
+    review: `Ortiz raps like he has something to prove, and the second verse is one of the best of the month. The production never takes a risk, though, so the track feels shorter than it is.`
+  },
+  {
+    type: "live",
+    writer: "Jillian Lee",
+    artist: "The Lindens",
+    title: "The Lindens at the Roxy",
+    genre: "Folk",
+    date: "2026-12-04",
+    focus: ["Vocals", "Harmonies", "Sound mix"],
+    summary: "Three voices, one microphone, and harmonies tighter than on the record.",
+    review: `The vocal blend was the star: they gathered around a single mic and still kept every part clear.
+
+The guitar was slightly buried in the first few songs until the mix was fixed, and the slowed-down encore showed how well they listen to each other.`
+  },
+  {
+    type: "track",
+    writer: "Kacey Dela Rosa",
+    artist: "KORA KORA",
+    title: "Night Market",
+    album: "Soft Machines",
+    genre: "Electronic",
+    date: "2026-12-03",
+    summary: "A soft, looping track that works in the background and still rewards close listening.",
+    review: `The beat barely changes, but small details keep arriving: a vocal chop here, a new synth layer there. It is the clearest highlight of Soft Machines.`
+  },
+  {
+    type: "album",
+    writer: "Keziah Marie Circulado",
+    artist: "June Avenue",
+    title: "Rust & Honey",
+    genre: "Soul",
+    date: "2026-12-03",
+    summary: "Warm horns and slow grooves. A Sunday-morning record with a few real surprises.",
+    review: `June Avenue keep things simple and let the band breathe. The surprise is the string arrangement on the last two songs, which turns a nice record into a memorable one.`
+  },
+  {
+    type: "track",
+    writer: "Nikki Angchua",
+    artist: "Pale Arcade",
+    title: "Static Bloom",
+    album: "Pale Arcade II",
+    genre: "Shoegaze",
+    date: "2026-12-02",
+    summary: "Six minutes of noise that slowly turn into the prettiest melody of the year.",
+    review: `It starts as a wall of fuzz and slowly reveals a melody buried underneath. Play it loud, on headphones, start to finish.`
+  },
+  {
+    type: "live",
+    writer: "John Baptist Maglaque",
+    artist: "Various",
+    title: "Campus Battle of the Bands",
+    genre: "Rock / pop",
+    date: "2026-12-01",
+    focus: ["Tightness", "Stage presence", "Dynamics"],
+    summary: "Five student bands in one gym, and a closing act that played like a real unit.",
+    review: `The first two bands rushed their tempos from nerves. Window Seat closed the night locked in with the drummer, used real quiet-loud dynamics, and made the long wait worth it.`
+  }
+];

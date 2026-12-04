@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loud Nine · Music reviews</title>
+<meta name="description" content="Loud Nine: album, track and live performance reviews by nine students of IDS 121.15i, Basic Music Research and Criticism.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f2542d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="strip"><i></i><i></i><i></i></div>
+
+<header class="band"><div class="wrap">
+  <div class="mast">
+    <div class="issue">Vol. 1 · 2026–2027</div>
+    <h1 class="logo">Loud Nine<span></span></h1>
+    <nav><a href="#posts">Reviews</a><a href="#about">Writers</a><a href="#about">About</a></nav>
+  </div>
+  <p class="tagline">Nine friends, nine different tastes, one place for the music we can't stop playing.</p>
+</div></header>
+
+<section class="band" id="about"><div class="wrap intro">
+  <div>
+    <h2>Nine listeners, one zine, any kind of music.</h2>
+    <p>Loud Nine collects our group's reviews of the music we have been listening to. Each of us writes an album review, a review of a live performance (how the musicians actually played), and two track reviews from two different albums. Everyone writes in their own voice. There are no scores, just honest takes, so you can decide for yourself.</p>
+    <p>Each kind of review has its own colour, so you can tell at a glance what you are reading. Click a writer to see only their reviews.</p>
+    <div class="key"><span class="chip t-album">Album</span><span class="chip t-track">Track</span><span class="chip t-live">Live performance</span></div>
+  </div>
+  <div class="writers"><h3>The writers</h3><div class="crew" id="crew"></div></div>
+</div></section>
+
+<section class="band" style="padding-block:0"><div class="wrap feat" id="feat"></div></section>
+
+<section class="band" id="posts"><div class="wrap">
+  <div class="bar"><h2>Latest reviews</h2><div class="filters" id="filters"></div></div>
+  <p class="status" id="status" aria-live="polite"></p>
+  <div class="posts" id="list"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Loud Nine · Final group project for IDS 121.15i, Basic Music Research and Criticism</span>
+  <span>Section L · 1st Semester, SY 2026–2027</span>
+</div></footer>
+
+<script src="reviews.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
