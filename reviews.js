@@ -70,9 +70,9 @@ const ABOUT = {
   tagline: "Our music reviews for the semester, all in one place.",
   title: "Hi, we're Group 2",
   text: [
-    "Loud Nine is where the nine of us put the music reviews we wrote for class. Each of us picked one of three options to review: an album, two tracks from two different albums, or a live performance. We all listen to pretty different stuff, so expect a bit of everything.",
-    "We didn't give ratings. We just wrote about what we heard and what we thought of it. The color tells you what kind of review it is, and you can tap a name to see just that person's reviews.",
-    "About the design: we wanted the site to feel like the year-end music recaps everyone posts, so we went with a dark page and bright colors. Each color stands for one kind of review (blue for albums, pink for tracks, green for live performances), so you can tell them apart at a glance. Every card is the same size because no review is more important than another. We planned, wrote and designed all of this together as a group."
+    "Hi! We're Group 2 from IDS 121.15i, Section L. There are nine of us, and our music tastes are all over the place. Put our playlists side by side and they barely overlap, which is honestly what made this project fun.",
+    "For our final project, each of us picked one of three options to review: an album, two tracks from two different albums, or a live performance. We put all of them together here, so expect a bit of everything. Click a name below to read that person's review.",
+    "About the design: we wanted the site to feel like the year-end music recaps everyone posts, so we went with a dark page and bright colors. Each color stands for one kind of review (blue for albums, pink for tracks, green for live performances), so you can tell them apart at a glance. We planned, wrote and designed all of this together as a group."
   ],
   writersTitle: "The writers",
   bios: {
