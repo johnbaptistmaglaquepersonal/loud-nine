@@ -72,7 +72,7 @@ const ABOUT = {
   text: [
     "Hi! We're Group 2 from IDS 121.15i, Section L. There are nine of us, and our music tastes are all over the place. Put our playlists side by side and they barely overlap, which is honestly what made this project fun.",
     "For our final project, each of us picked one of three options to review: an album, two tracks from two different albums, or a live performance. We put all of them together here, so expect a bit of everything. Click a name below to read that person's review.",
-    "About the design: we wanted the site to feel like the year-end music recaps everyone posts, so we went with a dark page and bright colors. Each color stands for one kind of review (blue for albums, pink for tracks, green for live performances), so you can tell them apart at a glance. We planned, wrote and designed all of this together as a group."
+    "About the design: we wanted the site to feel like the year-end music recaps everyone posts, so we went with a dark page and bright colors. Each color stands for one kind of review (blue for albums, pink for tracks, green for live performances), so you can tell them apart at a glance. The whole group had a say in how it looks, from the colors down to the words on this page."
   ],
   writersTitle: "The writers",
   bios: {
