@@ -96,6 +96,8 @@ const REVIEWS = [
     date: "2026-12-06",
     spotify: "https://open.spotify.com/album/7gsWAHLeT0w7es6FofOXk1",
     youtube: "https://www.youtube.com/playlist?list=OLAK5uy_kPR4FKADrZ1hZftipUfdMuBIup-mumHHE",
+    image: "https://i.scdn.co/image/ab67616d0000b2732a7db835b912dc5014bd37f4",
+    credit: "Cover art: The Life of Pablo (G.O.O.D. Music / Def Jam, 2016), designed by Peter De Potter. Image via Spotify.",
     sources: [
       "Leight, E. (2016, May 13). Chance the Rapper explains why Kanye West dropped the name SWISH. The FADER.",
       "Malpas, J. (2022). Hans-Georg Gadamer. In E. N. Zalta (Ed.), The Stanford encyclopedia of philosophy (Spring 2022 ed.).",
