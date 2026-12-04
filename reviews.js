@@ -18,6 +18,8 @@
     review    the full review. Separate paragraphs with a blank line inside the backticks.
     image     (optional) a cover or photo URL, or a file in the images folder like "images/my-cover.jpg"
     credit    (optional) caption for the image, e.g. "Album cover: XYZ Records"
+              To put a picture inside the review itself, add a paragraph like
+              [image: images/photo.jpg | Caption] where it should appear.
     spotify   (optional) the Spotify link for the album/track/performance (open.spotify.com/...)
     youtube   (optional) the YouTube link (youtube.com/watch?v=... or youtu.be/...)
               Each link shows as a button on the card and a player in the "See more" pop-up.
@@ -124,6 +126,54 @@ These connections become clearer through Gadamer’s Fusion of Horizons. Underst
 The album’s emotional variety gives its self-portrait depth. Memorable performances make the songs rewarding individually, while their changing moods reveal connections across the larger work. The Life of Pablo remains compelling because it gives these different sides of its central voice room to be heard.`
   },
   {
+    type: "album",
+    writer: "Althea Yap",
+    artist: "Cameron Winter",
+    title: "Live at Carnegie Hall",
+    genre: "Folk",
+    date: "2026-12-04",
+    spotify: "https://open.spotify.com/album/5FjFRlo7diqzHNpVz5wJCt",
+    youtube: "https://www.youtube.com/playlist?list=OLAK5uy_nehtGs9b8-V6IfVpMYnwUMJHyTDapC0qY",
+    image: "images/winter-carnegie-cover.jpg",
+    credit: "Live at Carnegie Hall album cover (2026). Bandcamp.",
+    sources: [
+      "Cameron Winter at Carnegie Hall Film Trailer. (n.d.). IMDb. https://www.imdb.com/title/tt44879019/",
+      "Carnegie Hall. (2026, February 2). A snapshot of American music history at Carnegie Hall. https://www.carnegiehall.org/Explore/Articles/2026/02/11/Carnegie-Hall-American-Music-History",
+      "Copeland, M. (2026, August 25). Variety. Variety. https://variety.com/2026/film/news/paul-thomas-anderson-cameron-winter-janus-films-criterion-1236842042/",
+      "Empire, K. (2025, December 4). Cameron Winter: the voice of a new generation. The Observer. https://observer.co.uk/music/pop/article/cameron-winter-the-voice-of-a-new-generation",
+      "Evans, L. (2026, October 6). The Sold-Out Crowd at Cameron Winter's Carnegie Hall Performance. The Wall Street Journal. https://www.wsj.com/arts-culture/music/cameron-winters-live-at-carnegie-hall-review-flying-solo-on-a-hallowed-stage-0030c07a",
+      "Jonze, T. (2025, May 6). 'People think I've gone crazy': indie sensation Cameron Winter on leaving crowds in tears with his wild lyrics and supernatural voice. The Guardian. https://www.theguardian.com/music/2025/may/06/cameron-winter-geese-interview-indie-sensation",
+      "Live at Carnegie Hall Album Cover. (2026, October 9). Bandcamp. https://cameronwinter.bandcamp.com/album/live-at-carnegie-hall",
+      "Rolling Stone. (2019, December 8). The 27 Club: A Brief History. Rolling Stone. https://www.rollingstone.com/culture/culture-lists/the-27-club-a-brief-history-17853/robert-johnson-26971/"
+    ],
+    summary: "Cameron Winter makes his first live album as one of the youngest performers to headline a show at the prestigious Carnegie Hall. After skyrocketing in fame as the frontman of the rock band Geese, Live at Carnegie Hall attempts to respond to the question lingering in fans' minds: Can Cameron Winter truly be the voice of a generation with only one album?",
+    review: `It's impossible to write about Cameron Winter's Live at Carnegie Hall without bringing attention to the theatrics surrounding it. The album was recorded at a one-night only concert at the prestigious Carnegie Hall, where acclaimed classical and symphonic artists have performed. The view from that stage has been shared by Leonoard Bernstein, Jon Batiste, Bob Dylan, and Frank Sinatra (Carnegie Hall, 2019).
+
+On December 11, 2025, Cameron Winter, the 23-year-old frontman of Geese—the rock band that suddenly took the world by storm with their 2025 record, Getting Killed, received the very same view. The rockstar took the stage, adorned with only a grand piano and a microphone.
+
+It was to be filmed by director Paul Thomas Anderson, who was mere months away from receiving the Best Picture Oscar for One Battle After Another. The concert film was then picked up by prestigious film distributors, Criterion and Janus Films, for screening on 35mm film (Copeland, 2026).
+
+[image: images/winter-carnegie-trailer.jpg | Cameron Winter at Carnegie Hall Film Trailer]
+
+"Dead at 23" was the subtitle to the film. It brings to mind the 27 Club, the group of highly regarded artists who all died at 27 years old (Rolling Stone, 2019). It's a phrase that speaks to stunted potential. It speaks to the way Winter is spoken about from the release of his 2024 solo album, Heavy Metal, which has writers tripping over their feet to call him the "voice of a generation" (Empire, 2025). He admitted that his father did not expect success for the album, saying, "Do whatever you want. But you may find out why most people don't just do whatever they want" (Jonze, 2025). With this performance, the question shifts to a matter of legacy: Can Cameron Winter truly be the voice of a generation with only one album?
+
+Live at Carnegie Hall is expertly mixed to capture every slam of the piano keys and every holler that comes from Winter's notoriously monotonous yet loud and grating voice—a voice reminiscent of a priest's. Listen to the album on any speaker and you will hear the piano possess Winter's body to move right towards the higher keys and left towards the lower keys. When his voice becomes louder in tracks like 'Try As I May', his voice suddenly appears distant, like he is leaned away from the mic.
+
+With these stripped-down versions of Winter's songs, there's a heightened focus on the lyrics he sings. The musical writing he is praised so highly for makes use of vivid imagery that makes Winter sound far older than he is as he mixes references to history and religion with modern life. He makes references to religion in 'Emperor XIII in Shades', through the lyric, "It was a long day for Jesus and a quiet night in California." The references continue in 'If You Turn Back Now' as he laments the push-and-pull of a romantic relationship, invoking the devil as he sings mournfully, "The devil will argue, he will beg you to stay. But I belong to him who gave me away."
+
+Winter's lyrics are also tongue-in-cheek and playful in a way. The song that opens Live at Carnegie Hall, 'It All Fell in the River', reads like a children's book. Winter recounts his belongings falling into the river, forcing him to return home. By the third utterance of the titular line, Winter makes a realization about letting go, marking the moment of realization: "It all fell in the river, and I didn't ooh! then. But I'm ooh!-ing now."
+
+'$0', one of the most popular tracks off Heavy Metal, starts with a quiet and slow piano. It's a solemn track that repeats generally depressing lyrics, "You're making me feel like a zero dollar man," is a line he repeats through labored monotonous belts that he squeaks through at times. The track hits a climax as Winter feverishly hits the piano keys and repeatedly yells out, "God is real! God is actually real!" Just when you think it has dragged on for too long, that he must have some ironic detachment from the phrase to keep saying it so passionately, the playful nature of his other lyrics is both referenced and shot down, "I'm not kidding this time. I think God is actually for real... I wouldn't joke about this. I'm not kidding this time."
+
+Winter plays the piano expertly and allows its sound to fill the spaces where other instruments take their place on the original versions of these tracks. At times, his playing gives no indication that these other instruments were ever there to begin with. The romantic strings in 'The Rolling Stones' are replaced with a dreamy piano intro. Its original interlude contained robotic voices and echoes of Winter's own noises. At Carnegie Hall, Winter replaces this interlude with one that sounds more sprightly. He then continues with repeatedly playfully hitting two keys repeatedly, to the delight of the audience.
+
+[image: images/winter-carnegie-crowd.jpg | The Sold-Out Crowd at Cameron Winter's Carnegie Hall Performance]
+
+'Love Takes Miles', the most upbeat and pop-like track off Heavy Metal, is originally accompanied by punchy percussion and bass that give the song a whimsical and playful feeling. In its absence, the upbeat chorus is replaced with the high keys of Winter's piano that become more intense with the second chorus and bridge.
+
+In a sense, Live at Carnegie Hall shows Cameron Winter having his cake and eating it too. When Bob Dylan went electric in the 60s, he was met with ridicule from the folk scene. We live in a time where a young rockstar, having skyrocketed into fame so quickly, can turn to folk and be met with prestige. Live at Carnegie Hall does not answer to Winter's alleged generational talent. It shows how Winter brings his rockstar attitude into the solemnity and realness of the folk ballad.`
+  },
+  {
     sample: true,
     type: "album",
     writer: "Miguel Yu",
@@ -139,19 +189,6 @@ The album’s emotional variety gives its self-portrait depth. Memorable perform
     review: `The synths sit far back in the mix, so every song sounds like it is coming from a radio in the next room.
 
 The middle stretch drags a little, but the closing track is the best thing the band has made.`
-  },
-  {
-    sample: true,
-    type: "track",
-    writer: "Althea Yap",
-    artist: "Ves Ortiz",
-    title: "Concrete Garden",
-    album: "Brick by Brick",
-    genre: "Hip-hop",
-    date: "2026-12-04",
-    sources: ["Sample source: replace with the real reference, e.g. Artist. (Year). Title [Album/Track]. Label. URL"],
-    summary: "A hook you will hum all week, held back by a beat that plays it safe.",
-    review: `Ortiz raps like he has something to prove, and the second verse is one of the best of the month. The production never takes a risk, though, so the track feels shorter than it is.`
   },
   {
     sample: true,

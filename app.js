@@ -222,6 +222,12 @@
   modal.setAttribute("aria-label", "Full review");
   document.body.appendChild(modal);
   let opener = null;
+  // A paragraph like [image: images/photo.jpg | Caption] becomes a figure inside the review
+  function para(p) {
+    const m = p.trim().match(/^\[image:\s*([^|\]]+?)\s*(?:\|\s*([^\]]*?)\s*)?\]$/);
+    if (m) return '<figure class="m-fig"><img src="' + esc(m[1]) + '" alt="' + esc(m[2] || "") + '" loading="lazy">' + (m[2] ? "<figcaption>" + esc(m[2]) + "</figcaption>" : "") + "</figure>";
+    return "<p>" + esc(p.trim()) + "</p>";
+  }
   function openReview(r, from) {
     opener = from || null;
     modal.style.setProperty("--c", "var(" + TYPES[r.type].color + ")");
@@ -229,7 +235,7 @@
       '<div class="m-inner"><button type="button" class="m-close" aria-label="Close">×</button>' +
       '<div class="m-head"><div class="m-art">' + art(r) + '</div><div>' + tags(r) +
       "<h3>" + heading(r) + "</h3>" + headline(r) + extras(r) + '<p class="by">' + byline(r) + "</p>" + listenButtons(r) + "</div></div>" +
-      '<div class="m-body">' + String(r.review || "").split(/\n\s*\n/).map((p) => "<p>" + esc(p.trim()) + "</p>").join("") +
+      '<div class="m-body">' + String(r.review || "").split(/\n\s*\n/).map(para).join("") +
       embedFor(r.spotify) + embedFor(r.youtube) + refs(r) + "</div></div>";
     if (typeof modal.showModal === "function") modal.showModal(); else modal.setAttribute("open", "");
     document.body.classList.add("m-open");
