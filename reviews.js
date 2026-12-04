@@ -1,5 +1,5 @@
 /*
-  TAKE TEN: ALL THE CONTENT LIVES IN THIS FILE
+  LOUD NINE: ALL THE CONTENT LIVES IN THIS FILE
   =============================================
   To add a review, copy one of the { ... } blocks below, paste it into the list,
   and change the text. Keep the quotes "like this" and the comma after each block.
@@ -38,7 +38,6 @@ const DESIGN_EDITOR = true;
 const WRITERS = [
   "Miguel Yu",
   "Althea Yap",
-  "Jillian Lee",
   "Kacey Dela Rosa",
   "Keziah Marie Circulado",
   "Nikki Angchua",
@@ -69,14 +68,13 @@ const ABOUT = {
   tagline: "Our music reviews for the semester, all in one place.",
   title: "Hi, we're Group 2",
   text: [
-    "Take Ten is where the ten of us put the music reviews we wrote for class. Each of us reviewed one album, one live performance, and two songs from two different albums. We all listen to pretty different stuff, so expect a bit of everything.",
+    "Loud Nine is where the nine of us put the music reviews we wrote for class. Each of us reviewed one album, one live performance, and two songs from two different albums. We all listen to pretty different stuff, so expect a bit of everything.",
     "We didn't give ratings. We just wrote about what we heard and what we thought of it. The color tells you what kind of review it is, and you can tap a name to see just that person's reviews."
   ],
   writersTitle: "The writers",
   bios: {
     "Miguel Yu": "",
     "Althea Yap": "",
-    "Jillian Lee": "",
     "Kacey Dela Rosa": "",
     "Keziah Marie Circulado": "",
     "Nikki Angchua": "",
@@ -156,7 +154,7 @@ The middle stretch drags a little, but the closing track is the best thing the b
   {
     sample: true,
     type: "live",
-    writer: "Jillian Lee",
+    writer: "Sophia King",
     artist: "The Lindens",
     title: "The Lindens at the Roxy",
     genre: "Folk",

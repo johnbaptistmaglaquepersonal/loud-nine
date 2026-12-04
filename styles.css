@@ -24,7 +24,7 @@ nav a{font:600 14px var(--ui);text-decoration:none;padding:8px 14px;border-radiu
 nav a:hover{background:var(--ink);color:var(--bg)}
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(12px,3vw,40px) clamp(32px,5vw,64px)}
 .issue{display:inline-block;font:700 14px var(--ui);padding:6px 12px;border-radius:99px;background:var(--track);color:var(--on-track);margin-bottom:18px}
-.logo{font:900 clamp(60px,10.5vw,160px)/.86 var(--display);font-stretch:125%;letter-spacing:-.045em;text-transform:uppercase;margin:0}
+.logo{font:900 clamp(64px,11vw,168px)/.86 var(--display);font-stretch:125%;letter-spacing:-.045em;text-transform:uppercase;margin:0}
 .logo span{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--dot);margin-left:.04em}
 .tagline{font:500 clamp(18px,2vw,22px)/1.4 var(--text);margin:22px 0 0;max-width:34ch;color:var(--mute)}
 .swirl{aspect-ratio:1;width:100%;border-radius:var(--radius);overflow:hidden;background:var(--card)}
