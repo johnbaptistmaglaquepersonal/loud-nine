@@ -15,7 +15,7 @@
     .map((r, i) => ({ ...r, id: i,
       spotify: isSpotify(r.spotify) ? r.spotify : isSpotify(r.listen) ? r.listen : "",
       youtube: isYouTube(r.youtube) ? r.youtube : isYouTube(r.listen) ? r.listen : "" }))
-    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    .sort((a, b) => (!!a.sample - !!b.sample) || String(b.date || "").localeCompare(String(a.date || "")));
 
   if (typeof SAMPLE !== "undefined" && SAMPLE) {
     const n = document.createElement("div");
