@@ -83,11 +83,11 @@
     return g + "</svg>";
   }
 
-  function art(r) {
+  function art(r, noCredit) {
     const pic = r.image
       ? '<img src="' + esc(r.image) + '" alt="' + esc(r.title + " by " + r.artist) + '" loading="lazy">'
       : sleeve(r);
-    return '<div class="sleeve">' + pic + "</div>" + (r.image && r.credit ? '<p class="credit">' + esc(r.credit) + "</p>" : "");
+    return '<div class="sleeve">' + pic + "</div>" + (r.image && r.credit && !noCredit ? '<p class="credit">' + esc(r.credit) + "</p>" : "");
   }
   const tags = (r) => '<span class="chip t-' + r.type + '">' + TYPES[r.type].name + "</span>" + (r.sample ? '<span class="chip t-sample">Sample</span>' : "");
   const headline = (r) => (r.headline ? '<p class="hl">' + esc(r.headline) + "</p>" : "");
@@ -123,9 +123,9 @@
 
   const SPOTIFY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".18"/><path d="M6.5 9.2c3.6-1.1 7.7-.8 11 1M7.2 12.4c3-.9 6.3-.6 9.1.9M7.9 15.4c2.4-.6 4.8-.4 7 .7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
   const YOUTUBE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" opacity=".18"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>';
-  function listenButtons(r) {
-    if (!r.spotify && !r.youtube) return "";
-    return '<div class="listen">' +
+  function listenButtons(r, first) {
+    if (!r.spotify && !r.youtube && !first) return "";
+    return '<div class="listen">' + (first || "") +
       (r.spotify ? '<a class="lbtn spotify" href="' + esc(r.spotify) + '" target="_blank" rel="noopener" aria-label="Listen on Spotify: ' + esc(r.title) + '">' + SPOTIFY_ICON + "Spotify</a>" : "") +
       (r.youtube ? '<a class="lbtn youtube" href="' + esc(r.youtube) + '" target="_blank" rel="noopener" aria-label="Watch on YouTube: ' + esc(r.title) + '">' + YOUTUBE_ICON + "YouTube</a>" : "") +
       "</div>";
@@ -203,7 +203,7 @@
     status.innerHTML = writer ? "Showing reviews by " + esc(writer) + '<button type="button" id="clear">Show everyone</button>' : "";
     list.innerHTML = rows.length
       ? rows.map((r) => '<article class="post" style="--c:var(' + TYPES[r.type].color + ");--on-c:var(" + TYPES[r.type].on + ')">' + art(r) + tags(r) + "<h4>" + heading(r) + "</h4>" + headline(r) + extras(r) +
-          '<p class="by">' + byline(r) + '</p><p class="sum">' + esc(r.summary) + "</p>" + listenButtons(r) + '<button class="more" type="button" data-id="' + r.id + '" aria-haspopup="dialog">See more</button></article>').join("")
+          '<p class="by">' + byline(r) + '</p><p class="sum">' + esc(r.summary) + "</p>" + listenButtons(r, '<button class="more" type="button" data-id="' + r.id + '" aria-haspopup="dialog">See more</button>') + "</article>").join("")
       : '<p class="empty">No reviews here yet.</p>';
     textChanged();
   }
@@ -233,7 +233,7 @@
     modal.style.setProperty("--c", "var(" + TYPES[r.type].color + ")");
     modal.innerHTML =
       '<div class="m-inner"><button type="button" class="m-close" aria-label="Close">×</button>' +
-      '<div class="m-head"><div class="m-art">' + art(r) + '</div><div>' + tags(r) +
+      '<div class="m-head"><div class="m-art">' + art(r, true) + '</div><div>' + tags(r) +
       "<h3>" + heading(r) + "</h3>" + headline(r) + extras(r) + '<p class="by">' + byline(r) + "</p>" + listenButtons(r) + "</div></div>" +
       '<div class="m-body">' + String(r.review || "").split(/\n\s*\n/).map(para).join("") +
       embedFor(r.spotify) + embedFor(r.youtube) + refs(r) + "</div></div>";

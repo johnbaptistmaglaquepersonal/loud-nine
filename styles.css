@@ -92,7 +92,8 @@ body[data-sleeve=circle] .sleeve{border-radius:50%}
 .by{font:600 14px var(--ui);color:var(--mute);margin:0 0 8px}
 .sum{margin:0 0 14px}
 .more{font:700 14px var(--ui);color:var(--bg);background:var(--ink);border:0;border-radius:99px;padding:9px 16px;cursor:pointer;min-height:40px}
-.more:hover{background:var(--c,var(--ink));color:var(--on-c,var(--bg))}
+.more:hover{background:#fff;box-shadow:0 0 0 3px var(--c,var(--line))}
+.listen .more{min-height:38px;padding:7px 16px}
 .full{margin:14px 0 0}
 .full p{margin:0 0 12px}
 .refs{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
