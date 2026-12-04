@@ -44,6 +44,15 @@ const WRITERS = [
 ];
 
 /*
+  OTHER PAGE TEXT
+  ===============
+  Any other wording you changed with Edit design (menu, headings, Wrapped labels, filter
+  buttons, footer, names). Press "Copy text for reviews.js" in Edit design and paste the
+  TEXT part here. Leave it as {} to use the default wording.
+*/
+const TEXT = {};
+
+/*
   ABOUT US
   ========
   The text at the top of the page. Change anything inside the quotes.

@@ -20,6 +20,16 @@
     document.body.prepend(n);
   }
 
+  // Permanent wording overrides from TEXT in reviews.js, then tell the design editor
+  const OVERRIDES = typeof TEXT !== "undefined" && TEXT ? TEXT : {};
+  function textChanged() {
+    document.querySelectorAll("[data-edit]").forEach((el) => {
+      const t = OVERRIDES[el.dataset.edit];
+      if (typeof t === "string" && !el.dataset.fixed) { el.textContent = t; el.dataset.fixed = "1"; }
+    });
+    document.dispatchEvent(new Event("loudnine:render"));
+  }
+
   // Seeded random so the art stays the same on every visit
   const rng = (seed) => { let s = seed * 48271 + 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
 
@@ -117,13 +127,13 @@
     const max = Math.max(1, ...ORDER.map(count));
     const ring = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="50" cy="50" r="26" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="50" cy="50" r="8" fill="currentColor"/></svg>';
     el.innerHTML =
-      '<div class="stat s-album">' + ring + '<span class="k">Reviews written</span><span class="v">' + reviews.length + '</span><span class="sub">by ' + plural(WRITERS.length, "writer", "writers") + "</span></div>" +
-      '<div class="stat s-ink wide"><span class="k">What we reviewed</span><div class="bars">' +
-      ORDER.map((k) => "<div><span>" + TYPES[k].plural + '</span><i style="width:' + Math.max(4, (count(k) / max) * 100) + "%;background:var(" + TYPES[k].color + ')"></i><b>' + count(k) + "</b></div>").join("") +
+      '<div class="stat s-album">' + ring + '<span class="k" data-edit="stat:reviews">Reviews written</span><span class="v">' + reviews.length + '</span><span class="sub">by ' + plural(WRITERS.length, "writer", "writers") + "</span></div>" +
+      '<div class="stat s-ink wide"><span class="k" data-edit="stat:types">What we reviewed</span><div class="bars">' +
+      ORDER.map((k) => '<div><span data-edit="bar:' + k + '">' + TYPES[k].plural + '</span><i style="width:' + Math.max(4, (count(k) / max) * 100) + "%;background:var(" + TYPES[k].color + ')"></i><b>' + count(k) + "</b></div>").join("") +
       "</div><span></span></div>" +
-      '<div class="stat s-track">' + ring + '<span class="k">Artists covered</span><span class="v">' + artists + '</span><span class="sub">different artists and bands</span></div>' +
-      '<div class="stat s-live wide">' + ring + (top && top[1] > 1 ? '<span class="k">Our most-reviewed genre</span><span class="v small">' + esc(top[0]) + '</span><span class="sub">' + plural(top[1], "review", "reviews") + "</span>" : '<span class="k">Genres we covered</span><span class="v">' + genres + '</span><span class="sub">no two reviews in the same genre</span>') + "</div>" +
-      '<div class="stat s-ink wide"><span class="k">Words we wrote about music</span><span class="v">' + words.toLocaleString() + '</span><span class="sub">about ' + plural(Math.max(1, Math.round(words / 200)), "minute", "minutes") + " of reading</span></div>";
+      '<div class="stat s-track">' + ring + '<span class="k" data-edit="stat:artists">Artists covered</span><span class="v">' + artists + '</span><span class="sub" data-edit="stat:artistsSub">different artists and bands</span></div>' +
+      '<div class="stat s-live wide">' + ring + (top && top[1] > 1 ? '<span class="k" data-edit="stat:topGenre">Our most-reviewed genre</span><span class="v small">' + esc(top[0]) + '</span><span class="sub">' + plural(top[1], "review", "reviews") + "</span>" : '<span class="k" data-edit="stat:genres">Genres we covered</span><span class="v">' + genres + '</span><span class="sub" data-edit="stat:genresSub">no two reviews in the same genre</span>') + "</div>" +
+      '<div class="stat s-ink wide"><span class="k" data-edit="stat:words">Words we wrote about music</span><span class="v">' + words.toLocaleString() + '</span><span class="sub">about ' + plural(Math.max(1, Math.round(words / 200)), "minute", "minutes") + " of reading</span></div>";
   })();
 
   // About us (text comes from ABOUT in reviews.js)
@@ -145,7 +155,7 @@
   const avColors = ["album", "track", "live"];
   crew.innerHTML = WRITERS.map((n, i) => {
     const k = avColors[i % 3], c = reviews.filter((r) => r.writer === n).length;
-    return '<div class="mem" role="button" tabindex="0" data-w="' + esc(n) + '" aria-pressed="false"><span class="av t-' + k + '">' + esc(n.charAt(0)) + "</span><span><b>" + esc(n) +
+    return '<div class="mem" role="button" tabindex="0" data-w="' + esc(n) + '" aria-pressed="false"><span class="av t-' + k + '">' + esc(n.charAt(0)) + "</span><span><b data-edit=\"name:" + esc(n) + "\">" + esc(n) +
       '</b><span class="bio" data-edit="bio:' + esc(n) + '"></span><small>' + plural(c, "review", "reviews") + "</small></span></div>";
   }).join("");
   crew.querySelectorAll(".bio").forEach((el) => { el.textContent = bios[el.dataset.edit.slice(4)] || ""; });
@@ -169,7 +179,7 @@
   const fl = document.getElementById("filters"), list = document.getElementById("list"), status = document.getElementById("status");
   function draw() {
     fl.innerHTML = [["all", "All", ""]].concat(ORDER.map((k) => [k, TYPES[k].name, TYPES[k].color]))
-      .map(([k, n, c]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (k === type) + '">' + (c ? '<i style="background:var(' + c + ')"></i>' : "") + n + "</button>").join("");
+      .map(([k, n, c]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (k === type) + '">' + (c ? '<i style="background:var(' + c + ')"></i>' : "") + '<span data-edit="filter:' + k + '">' + n + "</span></button>").join("");
     crew.querySelectorAll(".mem").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.w === writer)));
     const rows = reviews.filter((r) => (type === "all" || r.type === type) && (!writer || r.writer === writer));
     status.innerHTML = writer ? "Showing reviews by " + esc(writer) + '<button type="button" id="clear">Show everyone</button>' : "";
@@ -177,8 +187,10 @@
       ? rows.map((r) => '<article class="post" style="--c:var(' + TYPES[r.type].color + ");--on-c:var(" + TYPES[r.type].on + ')">' + art(r) + '<span class="chip t-' + r.type + '">' + TYPES[r.type].name + "</span><h4>" + heading(r) + "</h4>" + extras(r) +
           '<p class="by">' + byline(r) + '</p><p class="sum">' + esc(r.summary) + '</p><button class="more" type="button" data-id="' + r.id + '">See more</button></article>').join("")
       : '<p class="empty">No reviews here yet.</p>';
+    textChanged();
   }
   fl.addEventListener("click", (e) => {
+    if (document.body.classList.contains("de-editing")) { e.preventDefault(); return; }
     const b = e.target.closest("button");
     if (b) { type = b.dataset.k; draw(); }
   });

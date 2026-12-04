@@ -7,7 +7,7 @@
   const KEY = "loudnine-design-v2";
   const root = document.documentElement;
   const DISPLAY = ["Archivo", "Fraunces", "Playfair Display", "DM Serif Display", "Space Grotesk", "Archivo Black", "Caveat"];
-  const TEXT = ["Inter", "Newsreader", "Source Serif 4", "Work Sans", "IBM Plex Mono"];
+  const BODY_FONTS = ["Inter", "Newsreader", "Source Serif 4", "Work Sans", "IBM Plex Mono"];
   const COLORS = [["bg", "Background"], ["ink", "Text"], ["album", "Album"], ["track", "Track"], ["live", "Live"], ["dot", "Logo dot"]];
   const DEFAULT = {
     colors: { bg: "#0e0d12", ink: "#f6f4ef", album: "#5b5bff", track: "#ff3ea5", live: "#c8ff2e", dot: "#c8ff2e" },
@@ -25,9 +25,12 @@
 
   const sections = Array.from(document.querySelectorAll("#sections > [data-section]"));
   sections.forEach((s, i) => { s.dataset.sid = "s" + i; });
-  const editables = Array.from(document.querySelectorAll("[data-edit]"));
+  // Every element with data-edit is editable text (the reviews themselves are not)
+  const eds = () => Array.from(document.querySelectorAll("[data-edit]"));
   const original = {};
-  editables.forEach((el) => { original[el.dataset.edit] = el.textContent; });
+  const remember = () => eds().forEach((el) => { if (!(el.dataset.edit in original)) original[el.dataset.edit] = el.textContent; });
+  remember();
+  const BAD = ["__proto__", "constructor", "prototype"];
 
   const clone = (o) => JSON.parse(JSON.stringify(o));
   const hex = (v) => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v);
@@ -39,7 +42,7 @@
     if (!raw || typeof raw !== "object") return d;
     if (raw.colors) for (const [k] of COLORS) if (hex(raw.colors[k])) d.colors[k] = raw.colors[k];
     if (DISPLAY.includes(raw.display)) d.display = raw.display;
-    if (TEXT.includes(raw.text)) d.text = raw.text;
+    if (BODY_FONTS.includes(raw.text)) d.text = raw.text;
     d.scale = num(raw.scale, 0.85, 1.25, 1);
     d.radius = num(raw.radius, 0, 28, 10);
     d.cols = [2, 3, 4].includes(raw.cols) ? raw.cols : 3;
@@ -47,7 +50,7 @@
     const ids = sections.map((s) => s.dataset.sid);
     if (Array.isArray(raw.order) && raw.order.length === ids.length && ids.every((x) => raw.order.includes(x))) d.order = raw.order.slice();
     if (Array.isArray(raw.hidden)) d.hidden = raw.hidden.filter((x) => ids.includes(x));
-    if (raw.copy && typeof raw.copy === "object") for (const k in original) if (typeof raw.copy[k] === "string") d.copy[k] = raw.copy[k].slice(0, 600);
+    if (raw.copy && typeof raw.copy === "object") for (const k of Object.keys(raw.copy).slice(0, 300)) if (!BAD.includes(k) && k.length <= 100 && typeof raw.copy[k] === "string") d.copy[k] = raw.copy[k].slice(0, 600);
     return d;
   }
 
@@ -83,8 +86,13 @@
     const order = d.order.length ? d.order : sections.map((s) => s.dataset.sid);
     order.forEach((id) => main.appendChild(sections.find((s) => s.dataset.sid === id)));
     sections.forEach((s) => s.toggleAttribute("data-hidden-section", d.hidden.includes(s.dataset.sid)));
-    editables.forEach((el) => {
-      const t = d.copy[el.dataset.edit] != null ? d.copy[el.dataset.edit] : original[el.dataset.edit];
+    applyCopy(d);
+  }
+  function applyCopy(d) {
+    const editing = document.body.classList.contains("de-editing");
+    eds().forEach((el) => {
+      if (editing) el.setAttribute("contenteditable", "plaintext-only");
+      const t = Object.prototype.hasOwnProperty.call(d.copy, el.dataset.edit) ? d.copy[el.dataset.edit] : original[el.dataset.edit];
       if (el.textContent !== t && document.activeElement !== el) el.textContent = t;
     });
   }
@@ -144,7 +152,7 @@
       "</div></div>" +
       "<div class='de-sec'><h4>Fonts</h4>" +
       "<div class='de-row'><span>Headings</span><select data-font='display'>" + opt(DISPLAY, state.display) + "</select></div>" +
-      "<div class='de-row'><span>Body text</span><select data-font='text'>" + opt(TEXT, state.text) + "</select></div>" +
+      "<div class='de-row'><span>Body text</span><select data-font='text'>" + opt(BODY_FONTS, state.text) + "</select></div>" +
       "<div class='de-row'><span>Text size</span><input type='range' min='0.85' max='1.25' step='0.05' data-range='scale' value='" + state.scale + "'></div></div>" +
       "<div class='de-sec'><h4>Layout</h4>" +
       "<div class='de-row'><span>Reviews per row</span>" + seg("cols", [[2, "2"], [3, "3"], [4, "4"]], state.cols) + "</div>" +
@@ -153,13 +161,13 @@
       "<div class='de-sec'><h4>Sections</h4><ul class='de-list'>" +
       order.map((id, i) => { const s = sections.find((x) => x.dataset.sid === id); return "<li><input type='checkbox' data-show='" + id + "'" + (state.hidden.includes(id) ? "" : " checked") + " aria-label='Show " + s.dataset.section + "'><span>" + s.dataset.section + "</span><button type='button' data-move='" + i + ",-1'" + (i === 0 ? " disabled" : "") + " aria-label='Move up'>↑</button><button type='button' data-move='" + i + ",1'" + (i === order.length - 1 ? " disabled" : "") + " aria-label='Move down'>↓</button></li>"; }).join("") +
       "</ul></div>" +
-      "<div class='de-sec'><h4>Text</h4><label class='de-toggle'><input type='checkbox' data-act='edittext'" + (document.body.classList.contains("de-editing") ? " checked" : "") + ">Edit words on the page</label><p class='de-hint'>Turn this on, then click any outlined text to retype it, including each writer's bio in About us. Edits only show in your browser.</p><button type='button' class='de-copy' data-act='copyabout'>Copy About us text</button><p class='de-hint'>Paste it over the ABOUT section in reviews.js (or send it to whoever updates the site) to make your About us edits permanent for everyone.</p><div id='de-about'></div></div>" +
+      "<div class='de-sec'><h4>Text</h4><label class='de-toggle'><input type='checkbox' data-act='edittext'" + (document.body.classList.contains("de-editing") ? " checked" : "") + ">Edit words on the page</label><p class='de-hint'>Turn this on, then click any outlined text to retype it, including menus, headings, Wrapped labels, filter buttons, names, bios and the footer.</p><button type='button' class='de-copy' data-act='copyabout'>Copy text for reviews.js</button><p class='de-hint'>Edits only show in your browser. To make them permanent for everyone, copy this and paste it over the TEXT and ABOUT sections in reviews.js (or send it to whoever updates the site). The reviews themselves are edited in reviews.js.</p><div id='de-about'></div></div>" +
       "</div>" +
       "<div class='de-foot'><button type='button' data-act='undo'" + (history_.length ? "" : " disabled") + ">Undo</button><button type='button' data-act='reset'>Reset to original</button>" +
       "<button type='button' class='de-share' data-act='share'>Copy share link</button><p class='de-msg' id='de-msg' aria-live='polite'></p></div>";
   }
 
-  btn.addEventListener("click", () => { render(); panel.hidden = false; btn.hidden = true; });
+  btn.addEventListener("click", () => { render(); panel.hidden = false; btn.hidden = true; document.body.classList.add("de-open"); });
 
   panel.addEventListener("click", (e) => {
     const t = e.target.closest("button,[data-act]");
@@ -175,7 +183,7 @@
       change((s) => { const o = s.order.length ? s.order : sections.map((x) => x.dataset.sid); const j = i + dir; [o[i], o[j]] = [o[j], o[i]]; s.order = o; });
     }
     const act = t.dataset.act;
-    if (act === "close") { panel.hidden = true; btn.hidden = false; document.body.classList.remove("de-editing"); editables.forEach((el) => el.removeAttribute("contenteditable")); }
+    if (act === "close") { panel.hidden = true; btn.hidden = false; document.body.classList.remove("de-open"); document.body.classList.remove("de-editing"); eds().forEach((el) => el.removeAttribute("contenteditable")); }
     if (act === "undo" && history_.length) { state = history_.pop(); apply(state); store(state); render(); }
     if (act === "reset") change((s) => { Object.assign(s, clone(DEFAULT)); });
     if (act === "share") share();
@@ -195,17 +203,21 @@
     if (t.dataset.show) change((s) => { s.hidden = t.checked ? s.hidden.filter((x) => x !== t.dataset.show) : s.hidden.concat(t.dataset.show); });
     if (t.dataset.act === "edittext") {
       document.body.classList.toggle("de-editing", t.checked);
-      editables.forEach((el) => (t.checked ? el.setAttribute("contenteditable", "plaintext-only") : el.removeAttribute("contenteditable")));
+      eds().forEach((el) => (t.checked ? el.setAttribute("contenteditable", "plaintext-only") : el.removeAttribute("contenteditable")));
     }
   });
 
   // Save text edits as plain text
-  editables.forEach((el) => {
-    el.addEventListener("focus", () => { el._before = clone(state); });
-    el.addEventListener("input", () => { state.copy[el.dataset.edit] = el.textContent; store(state); });
-    el.addEventListener("blur", () => { if (el._before && JSON.stringify(el._before.copy) !== JSON.stringify(state.copy)) { history_.push(el._before); render(); } });
-    el.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); el.blur(); } });
-  });
+  const editTarget = (e) => (document.body.classList.contains("de-editing") ? e.target.closest && e.target.closest("[data-edit]") : null);
+  let before = null;
+  document.addEventListener("focusin", (e) => { if (editTarget(e)) before = clone(state); });
+  document.addEventListener("input", (e) => { const el = editTarget(e); if (el) { state.copy[el.dataset.edit] = el.textContent; store(state); } });
+  document.addEventListener("focusout", (e) => { if (editTarget(e) && before && JSON.stringify(before.copy) !== JSON.stringify(state.copy)) { history_.push(before); before = null; if (!panel.hidden) render(); } });
+  document.addEventListener("keydown", (e) => { const el = editTarget(e); if (el && e.key === "Enter") { e.preventDefault(); el.blur(); } }, true);
+  // While editing, clicking a link or button only places the cursor
+  document.addEventListener("click", (e) => { if (editTarget(e) && e.target.closest("a,button")) e.preventDefault(); }, true);
+  // The page redraws parts of itself (filters); re-apply edits each time
+  document.addEventListener("loudnine:render", () => { remember(); applyCopy(state); });
 
   function aboutCode() {
     const txt = (sel) => { const el = document.querySelector(sel); return el ? el.textContent.trim() : ""; };
@@ -219,16 +231,25 @@
       "  writersTitle: " + q(txt('[data-edit="writersTitle"]')) + ",\n" +
       "  bios: {\n" + bios.join(",\n") + "\n  }\n};\n";
   }
+  const ABOUT_KEY = /^(tagline|introTitle|writersTitle|introText\d+|bio:.*)$/;
+  function textCode() {
+    const base = typeof window.TEXT === "object" && window.TEXT ? window.TEXT : (typeof TEXT === "object" && !Array.isArray(TEXT) ? TEXT : {});
+    const out = {};
+    Object.keys(base).forEach((k) => { if (!ABOUT_KEY.test(k)) out[k] = base[k]; });
+    Object.keys(state.copy).forEach((k) => { if (!ABOUT_KEY.test(k) && state.copy[k] !== original[k]) out[k] = state.copy[k].trim(); });
+    const keys = Object.keys(out);
+    return "const TEXT = {" + (keys.length ? "\n" + keys.map((k) => "  " + JSON.stringify(k) + ": " + JSON.stringify(out[k])).join(",\n") + "\n" : "") + "};\n";
+  }
   function copyAbout() {
     const out = document.getElementById("de-about");
-    const code = aboutCode();
-    out.innerHTML = "<textarea class='de-out' readonly aria-label='About us text for reviews.js'></textarea><p class='de-hint' id='de-about-msg'></p>";
+    const code = textCode() + "\n" + aboutCode();
+    out.innerHTML = "<textarea class='de-out' readonly aria-label='Text for reviews.js'></textarea><p class='de-hint' id='de-about-msg'></p>";
     const ta = out.querySelector("textarea");
     ta.value = code;
     ta.select();
     const msg = document.getElementById("de-about-msg");
     if (navigator.clipboard && location.protocol.startsWith("http")) {
-      navigator.clipboard.writeText(code).then(() => { msg.textContent = "Copied. Paste it into reviews.js in place of the old ABOUT section."; }, () => { msg.textContent = "Select all of the text above and copy it."; });
+      navigator.clipboard.writeText(code).then(() => { msg.textContent = "Copied. In reviews.js, replace the old TEXT and ABOUT sections with this."; }, () => { msg.textContent = "Select all of the text above and copy it."; });
     } else msg.textContent = "Select all of the text above and copy it.";
   }
 
