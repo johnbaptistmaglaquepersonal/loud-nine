@@ -359,9 +359,7 @@ The album starts off strong with sharp, heavy-sounding guitar riffs and a catchy
 
 This brings the album to its second track, “This Love.” One of the bigger hits of this album, it continues to balance between the emotional conflict and the groovy, funky musical aspect. The song contains an interesting funky guitar rhythm with a more prominent bassline. The repetitive, catchy groove was so recognizable that it turned into the pop-rock hit it was. Levine’s vocals, again, were the highlight of this track, moving smoothly between the more melodic phrases and the forceful expressions, giving the song a feeling of confidence yet vulnerability. Rather than making a slow, gloomy, melancholic heartbreak anthem, Maroon 5 returns to catchier, upbeat yet emotional, edgy lyrics.
 
-The album then follows through with the funky guitar work and the restless rhythm in “Shiver”, which is complemented by the quick and sharp groove of Levine’s singing.
-
-Skipping ahead to track 5, “Tangled” feels like a more subdued and melodic version of “Shiver.” Both songs have really funky guitar riffs that are catchy and different from the normal straightforward beat that is expected in pop songs. The songs sound like they convey emotional uncertainty while still experimenting with different musical moods.
+The album then follows through with the funky guitar work and the restless rhythm in “Shiver”, which is complemented by the quick and sharp groove of Levine’s singing. Skipping ahead to track 5, “Tangled” feels like a more subdued and melodic version of “Shiver.” Both songs have really funky guitar riffs that are catchy and different from the normal straightforward beat that is expected in pop songs. The songs sound like they convey emotional uncertainty while still experimenting with different musical moods.
 
 This then brings us back to track 4, “She Will Be Loved.” Probably the most notable of the songs on this album, it completely shifts gears from the funky and experimental restless rhythms of the other songs on this album and focuses on a more emotional track. The guitar is arranged in a more gentle, consistent manner, and Levine’s vocals take center stage, creating a feeling of longing. The atmosphere in this song completely shifts the mood of the album, from the rough, edgy heartbreak to a more emotionally invested yearning mood.
 
@@ -383,8 +381,8 @@ All in all, Songs About Jane and Maroon 5’s debut album succeeded in establish
     date: "2026-12-04",
     spotify: "https://open.spotify.com/album/0ETFjACtuP2ADo6LFhL6HN",
     youtube: "https://www.youtube.com/playlist?list=OLAK5uy_m2pWyg-txDMGdNNiHtjorZVRbrVg_Ihxo",
-    image: "https://i.scdn.co/image/ab67616d0000b273dc30583ba717007b00cceb25",
-    credit: "Abbey Road album cover. Image via Spotify.",
+    image: "images/abbey-road-cover.jpg",
+    credit: "Abbey Road album cover (Apple Records, 1969).",
     sources: [],
     summary: "How a band close to breaking up made one of its most complete-sounding albums, from “Come Together” to the long medley on side two.",
     review: `There is something almost ironic about Abbey Road: an album made by a band nearing its end that sounds, at its best, remarkably whole. Released in September 1969, it was the last album The Beatles recorded together. By this point, their personal and creative differences had become increasingly difficult to ignore. Yet the album does not sound like a group simply going through the motions. Its greatest achievement is how it brings together contrasting musical styles, individual songwriting voices, and unfinished ideas into a listening experience that feels deliberate and complete. Rather than hiding the tensions surrounding the band, Abbey Road makes them part of what gives the music its meaning.
@@ -409,9 +407,7 @@ The medley’s emotional climax arrives with “Golden Slumbers,” “Carry Tha
 
 Then, in “The End,” the Beatles return to a more direct rock-and-roll sound. The sequence of guitar solos allows each member to contribute to the climax, while the ensemble performance recalls the energy of their earlier work. The final lyric, “And in the end, the love you take is equal to the love you make,” provides a fitting conclusion because it expresses a sentiment the album has developed musically: individual contributions become meaningful through their relationship with others.
 
-Hans-Georg Gadamer’s concept of the Fusion of Horizons offers a useful way to understand why Abbey Road continues to resonate. For Gadamer, interpretation is not simply the recovery of what an artist originally intended. Meaning emerges through a dialogue between the work and the listener, whose own historical and personal perspective shapes how the work is understood. In Abbey Road, the listener encounters music created in a particular moment of The Beatles’ history, but also brings their own experiences of endings, change, and collaboration to the album.
-
-This does not mean that every song must be interpreted as a statement about the band’s breakup. Rather, the historical context deepens the musical experience without replacing it. The medley can be heard as an artistic response to the Beatles’ circumstances, but it can also speak to the broader experience of trying to make something meaningful out of uncertainty. The music allows these interpretations to coexist.
+Hans-Georg Gadamer’s concept of the Fusion of Horizons offers a useful way to understand why Abbey Road continues to resonate. For Gadamer, interpretation is not simply the recovery of what an artist originally intended. Meaning emerges through a dialogue between the work and the listener, whose own historical and personal perspective shapes how the work is understood. In Abbey Road, the listener encounters music created in a particular moment of The Beatles’ history, but also brings their own experiences of endings, change, and collaboration to the album. This does not mean that every song must be interpreted as a statement about the band’s breakup. Rather, the historical context deepens the musical experience without replacing it. The medley can be heard as an artistic response to the Beatles’ circumstances, but it can also speak to the broader experience of trying to make something meaningful out of uncertainty. The music allows these interpretations to coexist.
 
 Ultimately, Abbey Road is compelling because it does not resolve its contradictions by eliminating them. Its different musical styles, individual performances, and changing moods remain distinct, but they are brought into a larger artistic whole. The album’s achievement is not that The Beatles were perfectly united, but that they could still create something remarkable through their differences. It is a fitting final recorded statement from a band whose greatest strength was never simply being four musicians playing together, but what happened when their individual voices became part of something larger.`
   },
@@ -445,18 +441,32 @@ This connection further explains why Rodrigo’s music resonates beyond its cate
 Finally, since it balanced musical performance, theatrical presentation, and emotional connection efficiently, Olivia Rodrigo's GUTS World Tour succeeded in delivering an experience that exceeded expectations. While certain moments could have benefited from greater vocal prominence, this limitation did little to lessen the overall effectiveness of the concert. Rodrigo was able to show that her appeal extends beyond catchy melodies and relatable lyrics, as it lies in her ability to make personal emotions feel seen without simplifying their complexities. By bringing together the varying sounds of SOUR and GUTS, she presented an evolving painting of growing up, one that embraces uncertainty, imperfection, and emotional contradiction. The concert's greatest achievement was not simply allowing audiences to hear songs they already loved sonically, but giving those songs new meaning through the experience of hearing and singing them together.`
   },
   {
-    sample: true,
-    type: "live",
+    type: "album",
     writer: "Sophia King",
-    artist: "The Lindens",
-    title: "The Lindens at the Roxy",
-    genre: "Folk",
-    date: "2026-12-04",
-    focus: ["Vocals", "Harmonies", "Sound mix"],
-    sources: ["Sample source: replace with the real reference, e.g. Artist. (Year). Title [Album/Track]. Label. URL"],
-    summary: "Three voices, one microphone, and harmonies tighter than on the record.",
-    review: `The vocal blend was the star: they gathered around a single mic and still kept every part clear.
+    artist: "Ethel Cain",
+    title: "Preacher’s Daughter",
+    genre: "Americana",
+    date: "2026-12-05",
+    spotify: "https://open.spotify.com/album/3WmujGwOS0ANHkJRnMH6n8",
+    youtube: "https://www.youtube.com/playlist?list=OLAK5uy_mMfMT6VbKezAsB0ZOMJKO4XAlkbC5B2fE",
+    image: "https://i.scdn.co/image/ab67616d0000b273ccd1887cc78b0bd55f54bbe1",
+    credit: "Preacher’s Daughter album cover (2022). Image via Spotify.",
+    sources: [],
+    summary: "How Ethel Cain’s Preacher’s Daughter tells one dark Southern Gothic story from the first track to the last, and why it pays off if you listen patiently.",
+    review: `Ethel Cain’s unique style of Americana and indie is a quite rare sound in today’s world where pop takes over. All of Ethel Cain’s albums revolve around a cinematic narrative exploring themes of religious trauma, abuse, and life in rural America. The story peaks specifically in the album Preacher’s Daughter, which is precisely why I chose this album as my main focus. The album makes use of piano, electric and acoustic guitar, drums, together with harmonicas, tambourines, and several voice layers. This combination of sounds greatly contributes to the storyline and creates a folk-like disposition while still subtly maintaining the characteristics of modern music.
 
-The guitar was slightly buried in the first few songs until the mix was fixed, and the slowed-down encore showed how well they listen to each other.`
+Each song is a combination of brilliant lyricism perfectly expressing emotions and narratives. One thing that's unique about Preacher's Daughter is that each of its tracks is like a chapter in a larger narrative. The album is based on the fictional character, Ethel Cain, a young woman who grew up in a very religious southern family before leaving home to pursue a new life. In the course of the album, she chronicles her trials of love, despair, violence and finally tragedy. The literature is clearly Southern Gothic, reflecting the themes of religion, poverty, isolation and generational trauma. Without full knowledge of the story, the songs seem to convey a feeling of uneasiness and emotional weight, giving the impression of watching a film.
+
+The album begins with “Family Tree (Intro)” and sets the tone with its dark and religious tone. With the acoustic guitar and Ethel Cain's layered vocals, it has an almost church-like feel to it. The sound of her voice is far away and almost ghostly, like it’s been recorded from a distance, from memory. The album also contains one of the more positive songs, “American Teenager,” one of my favorites. In a way, it's a typical coming-of-age pop song with bright synths, energetic drums and catchy chorus. Yet, it's the lyrics which offer a more sinister take on the American experience, including violence, religion, and the alienation of the youth. The good-natured production is a great contrast for me as the emotion of the song is so hard to hear with such a happy production. It shows the skill that Ethel Cain has in arranging music to produce irony and provide an additional layer of meaning to her story.
+
+The sound of the album is gradually more atmospheric and emotional as it goes on. One of the best examples of this is “A House in Nebraska.” This song is seven minutes long and starts with a simple piano arrangement with Ethel Cain's soft and intimate voice. The song builds and builds in instrumentation, until the electric guitars and drums come in for a bigger sound. The progression is subtle, and the emotions in the lyrics are quite similar to the desire to have a past reality, or to go to a place that is no longer there. For me personally, this is one of the most moving songs on the album due to the music building up in such a natural way without sacrificing intimacy.
+
+One of the tracks to note is “Gibson Girl”, which provides a more dissonant, and in a way more ambient sound. The overall mood is dark, with the bass lines being prominent and the electronic sounds and repetitive beats adding to the sense of unease. There's also a change in the sound of Ethel Cain's vocals throughout the song, with some moments being more restrained and other moments being more dramatic. This change in tone is indicative of the album's themes of vulnerability, exploitation, and seeking affection in toxic relationships. Ethel Cain makes the production feel uncomfortable, and allows the listener to feel some of the tension that exists in the story.
+
+It is in the emotional climaxes found in “Sun Bleached Flies,” one of the most beautiful compositions on the album, that the album comes to its most emotional moments. The arrangement is focused on the piano, with layers of harmony and a progressive instrumental build, it evokes a sense of reflection and acceptance. The song is somewhat hopeful, while still being quite sad at the same time, as opposed to the darker atmosphere of the earlier songs. Ethel Cain is dealing with issues of faith, forgiveness and the hope for peace in spite of suffering. One of her most appealing aspects is her voice, singing these lyrics with sincerity and exhaustion. The song has a religious flavor to it, which brings together the imagery introduced at the start of the album, and it's almost as if it's a prayer.
+
+Lastly, there's one of the most haunting moments on “Strangers”. The slow progression and instrumentation of its atmosphere let the listener sit with the weight of the story. In this song, the delivery from the vocals, especially Ethel Cain's, suggests resignation and sadness. There are also references to other moments in the lyrics that link back to earlier moments in the album, which will reward the listeners that followed closely. The closing tracks are good, and leave a lasting impression, which is why the whole album seems like one single tragedy, rather than just a series of songs.
+
+In conclusion, Preacher's Daughter is a remarkable piece of music as a vehicle of story. Ethel Cain's music is a blend of Americana, folk, indie rock and ambient, and has a retro mood to it that's more than a little disturbing. The aesthetics of her songwriting, vocal delivery and production choices create a unique vibe that is always present throughout the album. I don't think every listener will be into this but I feel these are the parameters which should give the desired effect that Ethel Cain wants to achieve. It's an album that needs patience, for the more you listen, the more you can appreciate the emotion. I feel it is especially incredible that it brings me so many pictures and feelings to mind which I can feel, just by listening to the song. Preacher's Daughter will stick with you after you've finished the record and is a film-like music experience in style.`
   },
 ];
