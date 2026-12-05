@@ -35,10 +35,6 @@
 
 const SAMPLE = false;
 
-// Shows the "Edit design" button so visitors can try their own colors, fonts and layout.
-// Their changes only affect their own browser. Set to false to hide the button.
-const DESIGN_EDITOR = true;
-
 const WRITERS = [
   "Miguel Yu",
   "Althea Yap",
@@ -54,9 +50,9 @@ const WRITERS = [
 /*
   OTHER PAGE TEXT
   ===============
-  Any other wording you changed with Edit design (menu, headings, Wrapped labels, filter
-  buttons, footer, names). Press "Copy text for reviews.js" in Edit design and paste the
-  TEXT part here. Leave it as {} to use the default wording.
+  Optional wording overrides for page text (menu, headings, Wrapped labels, filter
+  buttons, footer), keyed by each element's data-edit name. Leave it as {} to use the
+  default wording.
 */
 const TEXT = {};
 
@@ -65,8 +61,6 @@ const TEXT = {};
   ========
   The text at the top of the page. Change anything inside the quotes.
   bios: a short line about each writer (leave "" to show nothing).
-  Tip: you can also retype this on the site with Edit design > "Edit words on the page",
-  then press "Copy About us text" and paste the result here to make it permanent.
 */
 const ABOUT = {
   tagline: "Our music reviews for the semester, all in one place.",

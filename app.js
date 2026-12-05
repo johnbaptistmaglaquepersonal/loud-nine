@@ -24,7 +24,7 @@
     document.body.prepend(n);
   }
 
-  // Permanent wording overrides from TEXT in reviews.js, then tell the design editor
+  // Permanent wording overrides from TEXT in reviews.js
   const OVERRIDES = typeof TEXT !== "undefined" && TEXT ? TEXT : {};
   function textChanged() {
     document.querySelectorAll("[data-edit]").forEach((el) => {
@@ -220,7 +220,7 @@
   });
 
   // Welcome pop-up with how to get around (WELCOME in reviews.js)
-  if (typeof WELCOME !== "undefined" && WELCOME && !location.hash.startsWith("#design=")) {
+  if (typeof WELCOME !== "undefined" && WELCOME) {
     const wd = document.createElement("dialog");
     wd.className = "modal welcome";
     wd.setAttribute("aria-labelledby", "w-title");
